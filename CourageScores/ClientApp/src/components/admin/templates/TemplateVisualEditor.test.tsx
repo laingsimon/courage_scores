@@ -5,6 +5,7 @@ import {
     cleanUp,
     ErrorState,
     iocProps,
+    noop,
     renderApp,
     TestContext,
 } from '../../../helpers/tests.tsx';
@@ -38,7 +39,7 @@ describe('TemplateVisualEditor', () => {
             iocProps(),
             brandingProps(),
             appProps({}, reportedError),
-            <AdminContainer accounts={[]} tables={[]}>
+            <AdminContainer accounts={[]} tables={[]} reloadAccounts={noop}>
                 <TemplateVisualEditor {...props} />
             </AdminContainer>,
         );

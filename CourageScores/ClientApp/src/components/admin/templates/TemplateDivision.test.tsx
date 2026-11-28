@@ -5,6 +5,7 @@ import {
     cleanUp,
     ErrorState,
     iocProps,
+    noop,
     renderApp,
     TestContext,
 } from '../../../helpers/tests.tsx';
@@ -57,7 +58,7 @@ describe('TemplateDivision', () => {
             iocProps(),
             brandingProps(),
             appProps({}, reportedError),
-            <AdminContainer accounts={[]} tables={[]}>
+            <AdminContainer accounts={[]} tables={[]} reloadAccounts={noop}>
                 <TemplateDivision
                     {...{
                         divisionNo: 1,

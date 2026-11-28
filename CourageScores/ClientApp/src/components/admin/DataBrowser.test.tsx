@@ -93,7 +93,7 @@ describe('DataBrowser', () => {
             iocProps({ dataApi }),
             brandingProps(),
             props,
-            <AdminContainer tables={tables} accounts={[]}>
+            <AdminContainer tables={tables} accounts={[]} reloadAccounts={noop}>
                 <DataBrowser />
             </AdminContainer>,
             '/admin/:mode',

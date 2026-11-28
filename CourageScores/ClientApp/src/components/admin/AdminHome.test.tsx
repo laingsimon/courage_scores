@@ -7,6 +7,7 @@ import {
     cleanUp,
     ErrorState,
     iocProps,
+    noop,
     renderApp,
     TestContext,
     user,
@@ -73,7 +74,7 @@ describe('AdminHome', () => {
             iocProps({ dataApi, accountApi, templateApi, liveApi, featureApi }),
             brandingProps(),
             appProps({ account: user(access) }, reportedError),
-            <AdminContainer tables={[]} accounts={[]}>
+            <AdminContainer tables={[]} accounts={[]} reloadAccounts={noop}>
                 <AdminHome />
             </AdminContainer>,
             '/admin/:mode',
@@ -105,7 +106,7 @@ describe('AdminHome', () => {
                 },
                 reportedError,
             ),
-            <AdminContainer tables={[]} accounts={[]}>
+            <AdminContainer tables={[]} accounts={[]} reloadAccounts={noop}>
                 <AdminHome />
             </AdminContainer>,
             '/admin/:mode',
@@ -282,7 +283,7 @@ describe('AdminHome', () => {
             iocProps({ dataApi, accountApi, templateApi, liveApi }),
             brandingProps(),
             appProps({ appLoading: true }),
-            <AdminContainer tables={[]} accounts={[]}>
+            <AdminContainer tables={[]} accounts={[]} reloadAccounts={noop}>
                 <AdminHome />
             </AdminContainer>,
         );
@@ -296,7 +297,7 @@ describe('AdminHome', () => {
             iocProps({ dataApi, accountApi, templateApi, liveApi }),
             brandingProps(),
             appProps({ appLoading: false }),
-            <AdminContainer tables={[]} accounts={[]}>
+            <AdminContainer tables={[]} accounts={[]} reloadAccounts={noop}>
                 <AdminHome />
             </AdminContainer>,
         );

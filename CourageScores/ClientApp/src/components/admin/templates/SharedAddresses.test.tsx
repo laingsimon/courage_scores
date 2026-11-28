@@ -4,6 +4,7 @@ import {
     brandingProps,
     cleanUp,
     iocProps,
+    noop,
     renderApp,
     TestContext,
 } from '../../../helpers/tests.tsx';
@@ -32,7 +33,7 @@ describe('SharedAddresses', () => {
             iocProps(),
             brandingProps(),
             appProps(),
-            <AdminContainer tables={[]} accounts={[]}>
+            <AdminContainer tables={[]} accounts={[]} reloadAccounts={noop}>
                 <SharedAddresses {...props} />
             </AdminContainer>,
         );

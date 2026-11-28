@@ -6,6 +6,7 @@ import {
     cleanUp,
     ErrorState,
     iocProps,
+    noop,
     renderApp,
     TestContext,
     user,
@@ -44,7 +45,7 @@ describe('FeatureAdmin', () => {
                 },
                 reportedError,
             ),
-            <AdminContainer tables={[]} accounts={[]}>
+            <AdminContainer tables={[]} accounts={[]} reloadAccounts={noop}>
                 <FeatureAdmin />
             </AdminContainer>,
         );

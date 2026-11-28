@@ -5,6 +5,7 @@
     cleanUp,
     ErrorState,
     iocProps,
+    noop,
     renderApp,
     TestContext,
     user,
@@ -35,12 +36,17 @@ describe('UserAdmin', () => {
     let reportedError: ErrorState;
     let accountReloaded: boolean;
     let updatedAccess: UpdateAccessDto | null;
+    let deletedAccess: string | null;
     let apiResponse: IClientActionResultDto<UserDto> | null;
     let teams: TeamDto[] | null;
 
     const accountApi = api<IAccountApi>({
         update: async (update: UpdateAccessDto) => {
             updatedAccess = update;
+            return apiResponse || { success: true };
+        },
+        delete: async (email: string) => {
+            deletedAccess = email;
             return apiResponse || { success: true };
         },
     });
@@ -60,6 +66,7 @@ describe('UserAdmin', () => {
         updatedAccess = null;
         apiResponse = null;
         teams = null;
+        deletedAccess = null;
         jest.resetAllMocks();
     });
 
@@ -82,7 +89,10 @@ describe('UserAdmin', () => {
                 },
                 reportedError,
             ),
-            <AdminContainer accounts={accounts} tables={[]}>
+            <AdminContainer
+                accounts={accounts}
+                tables={[]}
+                reloadAccounts={noop}>
                 <UserAdmin />
             </AdminContainer>,
             '/admin/user',
@@ -195,6 +205,63 @@ describe('UserAdmin', () => {
             },
             emailAddress: 'c@d.com',
         });
+    });
+
+    it('can delete access', async () => {
+        const account: UserDto = {
+            ...user([AccessOption.manageAccess]),
+            emailAddress: 'a@b.com',
+            name: 'Admin',
+        };
+        const otherAccount: UserDto = {
+            ...user([AccessOption.manageAccess]),
+            emailAddress: 'c@d.com',
+            name: 'Other user',
+        };
+        await renderComponent(
+            [account, otherAccount],
+            account,
+            undefined,
+            '/admin/user/?select=c@d.com',
+        );
+        context.prompts.respondToConfirm(
+            'Are you sure you want to delete c@d.com?',
+            true,
+        );
+        await context.button('Delete').click();
+
+        reportedError.verifyNoError();
+        expect(deletedAccess).toEqual('c@d.com');
+    });
+
+    it('does not delete access', async () => {
+        const account: UserDto = {
+            ...user([AccessOption.manageAccess]),
+            emailAddress: 'a@b.com',
+            name: 'Admin',
+        };
+        const otherAccount: UserDto = {
+            ...user([AccessOption.manageAccess]),
+            emailAddress: 'c@d.com',
+            name: 'Other user',
+        };
+        await renderComponent(
+            [account, otherAccount],
+            account,
+            undefined,
+            '/admin/user/?select=c@d.com',
+        );
+        context.prompts.respondToConfirm(
+            'Are you sure you want to delete c@d.com?',
+            false,
+        );
+        await context.button('Delete').click();
+
+        reportedError.verifyNoError();
+        context.prompts.confirmWasShown(
+            'Are you sure you want to delete c@d.com?',
+        );
+        expect(deletedAccess).toBeNull();
     });
 
     it('can edit custom access', async () => {
