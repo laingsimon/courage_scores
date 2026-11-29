@@ -8,6 +8,7 @@
     ErrorState,
     api,
     user,
+    noop,
 } from '../../helpers/tests.tsx';
 import { createTemporaryId } from '../../helpers/projection.ts';
 import { AdminContainer } from './AdminContainer.tsx';
@@ -74,7 +75,7 @@ describe('Query', () => {
                 },
                 reportedError,
             ),
-            <AdminContainer tables={tables} accounts={[]}>
+            <AdminContainer tables={tables} accounts={[]} reloadAccounts={noop}>
                 <Query />
             </AdminContainer>,
             '/admin/query',

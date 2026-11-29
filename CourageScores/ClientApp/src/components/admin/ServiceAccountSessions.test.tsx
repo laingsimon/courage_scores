@@ -6,6 +6,7 @@ import {
     cleanUp,
     ErrorState,
     iocProps,
+    noop,
     renderApp,
     TestContext,
     user,
@@ -59,7 +60,7 @@ describe('ServiceAccountSessions', () => {
                 },
                 reportedError,
             ),
-            <AdminContainer tables={[]} accounts={[]}>
+            <AdminContainer tables={[]} accounts={[]} reloadAccounts={noop}>
                 <ServiceAccountSessions />
             </AdminContainer>,
         );

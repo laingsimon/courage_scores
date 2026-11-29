@@ -76,6 +76,7 @@ describe('ImportData', () => {
             { name: 'Table 2', canImport: false, partitionKey: '' },
         ],
         accounts: [],
+        reloadAccounts: noop,
     };
 
     it('renders tables', async () => {

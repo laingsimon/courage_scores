@@ -89,7 +89,7 @@ describe('Templates', () => {
                 },
                 reportedError,
             ),
-            <AdminContainer accounts={[]} tables={[]}>
+            <AdminContainer accounts={[]} tables={[]} reloadAccounts={noop}>
                 <Templates />
             </AdminContainer>,
             '/admin/templates/',

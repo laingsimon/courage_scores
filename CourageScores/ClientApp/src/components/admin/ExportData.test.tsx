@@ -6,6 +6,7 @@ import {
     cleanUp,
     ErrorState,
     iocProps,
+    noop,
     renderApp,
     TestContext,
     user,
@@ -62,6 +63,7 @@ describe('ExportData', () => {
             { name: 'Table 2', canExport: false, partitionKey: '' },
         ],
         accounts: [],
+        reloadAccounts: noop,
     };
 
     it('renders tables', async () => {
