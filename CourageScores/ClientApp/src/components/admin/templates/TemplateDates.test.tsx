@@ -5,6 +5,7 @@ import {
     cleanUp,
     ErrorState,
     iocProps,
+    noop,
     renderApp,
     TestContext,
 } from '../../../helpers/tests.tsx';
@@ -47,7 +48,7 @@ describe('TemplateDates', () => {
             iocProps(),
             brandingProps(),
             appProps({}, reportedError),
-            <AdminContainer accounts={[]} tables={[]}>
+            <AdminContainer accounts={[]} tables={[]} reloadAccounts={noop}>
                 <TemplateDates
                     {...{
                         dates: [

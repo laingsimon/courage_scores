@@ -45,7 +45,7 @@ describe('TemplateTextEditor', () => {
             iocProps(),
             brandingProps(),
             appProps({}, reportedError),
-            <AdminContainer tables={[]} accounts={[]}>
+            <AdminContainer tables={[]} accounts={[]} reloadAccounts={noop}>
                 <TemplateTextEditor {...props} />
             </AdminContainer>,
         );

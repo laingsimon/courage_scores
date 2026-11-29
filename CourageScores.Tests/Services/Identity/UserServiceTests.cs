@@ -499,4 +499,69 @@ public partial class UserServiceTests
 
         Assert.That(await _service.GetUser(_token), Is.Null);
     }
+
+    [Test]
+    public async Task DeleteUser_WhenNotLoggedIn_ReturnsNotLoggedIn()
+    {
+        var result = await _service.DeleteUser("delete@me.com", _token);
+
+        Assert.That(result.Success, Is.False);
+        Assert.That(result.Warnings, Is.EquivalentTo(["Not logged in"]));
+    }
+
+    [Test]
+    public async Task DeleteUser_WhenNotPermitted_ReturnsNotPermitted()
+    {
+        SetupUserDeletion(permitted: false);
+
+        var result = await _service.DeleteUser("delete@me.com", _token);
+
+        Assert.That(result.Success, Is.False);
+        Assert.That(result.Warnings, Is.EquivalentTo(["Not permitted"]));
+    }
+
+    [Test]
+    public async Task DeleteUser_WhenUserNotFound_ReturnsNotFound()
+    {
+        SetupUserDeletion(permitted: true);
+        _userRepository.Setup(r => r.GetUser("delete@me.com", _token)).ReturnsAsync(() => null);
+
+        var result = await _service.DeleteUser("delete@me.com", _token);
+
+        Assert.That(result.Success, Is.False);
+        Assert.That(result.Warnings, Is.EquivalentTo(["Not found"]));
+    }
+
+    [Test]
+    public async Task DeleteUser_WhenUserFound_DeletesUser()
+    {
+        SetupUserDeletion(permitted: true);
+        var userToDelete = GetUser();
+        _userRepository.Setup(r => r.GetUser("delete@me.com", _token)).ReturnsAsync(userToDelete);
+
+        var result = await _service.DeleteUser("delete@me.com", _token);
+
+        Assert.That(result.Success, Is.True);
+        _userRepository.Verify(s => s.DeleteUser(userToDelete, _token));
+    }
+
+    [Test]
+    public async Task DeleteUser_WhenTryingToDeleteYouself_DoesNotDeleteUser()
+    {
+        SetupUserDeletion(permitted: true);
+
+        var result = await _service.DeleteUser("simon@email.com", _token);
+
+        Assert.That(result.Success, Is.False);
+        Assert.That(result.Warnings, Is.EquivalentTo(["Cannot delete yourself"]));
+    }
+
+    private void SetupUserDeletion(bool permitted = true)
+    {
+        CreateTicket("Simon Laing", "simon@email.com", "Simon");
+        _userRepository.Setup(r => r.GetUser("simon@email.com", _token)).ReturnsAsync(GetUser(emailAddress: "simon@email.com"));
+        _accessService
+            .Setup(s => s.HasAccess(It.Is<UserDto?>(u => u != null && u.EmailAddress == "simon@email.com"), AccessOption.ManageAccess, It.IsAny<UserAccessContext>(), _token))
+            .ReturnsAsync(permitted);
+    }
 }

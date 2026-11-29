@@ -6,6 +6,7 @@ import {
     cleanUp,
     ErrorState,
     iocProps,
+    noop,
     renderApp,
     TestContext,
     user,
@@ -62,7 +63,7 @@ describe('SocketAdmin', () => {
                 },
                 reportedError,
             ),
-            <AdminContainer tables={[]} accounts={[]}>
+            <AdminContainer tables={[]} accounts={[]} reloadAccounts={noop}>
                 <SocketAdmin />
             </AdminContainer>,
         );

@@ -10,6 +10,7 @@ import {
     ErrorState,
     IComponent,
     iocProps,
+    noop,
     renderApp,
     TestContext,
     user,
@@ -50,7 +51,7 @@ describe('Errors', () => {
                 },
                 reportedError,
             ),
-            <AdminContainer tables={[]} accounts={[]}>
+            <AdminContainer tables={[]} accounts={[]} reloadAccounts={noop}>
                 <Errors />
             </AdminContainer>,
         );
