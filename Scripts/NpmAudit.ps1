@@ -64,7 +64,7 @@ Function Extract-Vulnerabilities($NpmAuditResult)
             if ($Ignored.ContainsKey($Vulnerability) -eq $false)
             { 
                 $Ignored.Add($Vulnerability, $true)
-                Write-LogMessage "Ignoring vulnerability [$($Vulnerability)](https://github.com/advisories/$($Vulnerability)) ($($SilencedVulnerabilities[$Vulnerability]))"
+                Write-LogMessage "Ignoring vulnerability [$($SilencedVulnerabilities[$Vulnerability])](https://github.com/advisories/$($Vulnerability))"
             }
             return
         }
