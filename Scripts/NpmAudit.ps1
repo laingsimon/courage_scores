@@ -69,8 +69,13 @@ Function Extract-Vulnerabilities($NpmAuditResult)
             return
         }
 
+        $DescriptionSuffix = ""
+        if ($Description -like "*``")
+        {
+            $DescriptionSuffix = " "
+        }
         Write-LogMessage "Found vulnerability [$($Description)](https://github.com/advisories/$($Vulnerability))"
-        Write-LogMessage "Add ``$($Vulnerability) = $($Description)`` to [silenced-vulnerabilities list]($($SilencedVulnerabilitiesUrl)) to ignore it"
+        Write-LogMessage "Add ````$($Vulnerability) = $($Description)$($DescriptionSuffix)```` to [silenced-vulnerabilities list]($($SilencedVulnerabilitiesUrl)) to ignore it"
         $Vulnerabilities.Add($Vulnerability, $Description)
     }
 
