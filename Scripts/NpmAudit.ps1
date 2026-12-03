@@ -74,7 +74,7 @@ Function Extract-Vulnerabilities($NpmAuditResult)
         {
             $DescriptionSuffix = " "
         }
-        Write-LogMessage "Found vulnerability [$($Description)](https://github.com/advisories/$($Vulnerability))"
+        Write-LogMessage "Found vulnerability [$($Vulnerability)](https://github.com/advisories/$($Vulnerability))"
         Write-LogMessage "Add ````$($Vulnerability) = $($Description)$($DescriptionSuffix)```` to [silenced-vulnerabilities list]($($SilencedVulnerabilitiesUrl)) to ignore it"
         $Vulnerabilities.Add($Vulnerability, $Description)
     }
