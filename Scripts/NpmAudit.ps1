@@ -33,7 +33,7 @@ Function Extract-Vulnerabilities($NpmAuditResult)
         if ($SilencedVulnerabilities -ne $null -and $SilencedVulnerabilities.Count -ge 0)
         {
             # some vulnerabilities are needlessly silenced
-            Write-LogMessage "All vulnerabilies should be removed from the [silenced-vulnerabilities list]($($SilencedVulnerabilitiesUrl))): $($SilencedVulnerabilities.Keys)"
+            Write-LogMessage "All vulnerabilies should be removed from the [silenced-vulnerabilities list]($($SilencedVulnerabilitiesUrl)): $($SilencedVulnerabilities.Keys)"
             $script:SilencedVulnerabilitiesShouldBeRemoved = $true
         }
         return
