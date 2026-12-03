@@ -167,7 +167,7 @@ If ($NpmAuditResult.ExitCode -ne 0 -and $BypassNpmAuditViaCommentComments.Length
 
 If ($ExitCode -eq 0 -and $Vulnerabilities.Count -gt 0)
 {
-    Write-LogMessage "Vulnerabilities found"
+    Write-LogMessage "**Vulnerabilities found**"
     $script:ExitCode = -2 ## some vulnerabilities exist, either resolve them or ignore them
 }
 
