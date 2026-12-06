@@ -33,7 +33,7 @@ Function Extract-Vulnerabilities($NpmAuditResult)
         if ($SilencedVulnerabilities -ne $null -and $SilencedVulnerabilities.Count -ge 0)
         {
             # some vulnerabilities are needlessly silenced
-            Write-LogMessage "All vulnerabilies should be removed from the (silenced-vulnerabilities list]($($SilencedVulnerabilitiesUrl))): $($SilencedVulnerabilities.Keys)"
+            Write-LogMessage "All vulnerabilies should be removed from the [silenced-vulnerabilities list]($($SilencedVulnerabilitiesUrl)): $($SilencedVulnerabilities.Keys)"
             $script:SilencedVulnerabilitiesShouldBeRemoved = $true
         }
         return
@@ -64,13 +64,18 @@ Function Extract-Vulnerabilities($NpmAuditResult)
             if ($Ignored.ContainsKey($Vulnerability) -eq $false)
             { 
                 $Ignored.Add($Vulnerability, $true)
-                Write-LogMessage "Ignoring vulnerability [$($Vulnerability)](https://github.com/advisories/$($Vulnerability)) ($($SilencedVulnerabilities[$Vulnerability]))"
+                Write-LogMessage "Ignoring vulnerability [$($Vulnerability)](https://github.com/advisories/$($Vulnerability))"
             }
             return
         }
 
-        Write-LogMessage "Found vulnerability [$($Description)](https://github.com/advisories/$($Vulnerability))"
-        Write-LogMessage "Add ``$($Vulnerability) = $($Description)`` to [silenced-vulnerabilities list]($($SilencedVulnerabilitiesUrl)) to ignore it"
+        $DescriptionSuffix = ""
+        if ($Description -like "*``")
+        {
+            $DescriptionSuffix = " "
+        }
+        Write-LogMessage "Found vulnerability [$($Vulnerability)](https://github.com/advisories/$($Vulnerability))"
+        Write-LogMessage "Add ````$($Vulnerability) = $($Description)$($DescriptionSuffix)```` to [silenced-vulnerabilities list]($($SilencedVulnerabilitiesUrl)) to ignore it"
         $Vulnerabilities.Add($Vulnerability, $Description)
     }
 
@@ -162,7 +167,7 @@ If ($NpmAuditResult.ExitCode -ne 0 -and $BypassNpmAuditViaCommentComments.Length
 
 If ($ExitCode -eq 0 -and $Vulnerabilities.Count -gt 0)
 {
-    Write-LogMessage "Vulnerabilities found"
+    Write-LogMessage "**Vulnerabilities found**"
     $script:ExitCode = -2 ## some vulnerabilities exist, either resolve them or ignore them
 }
 
@@ -190,7 +195,7 @@ If ($OutdatedNpmModulesComment -ne "")
     if ($GitHubEvent -eq "pull_request")
     {
         $BypassPrompt = ""
-        if ($ExitCode -le 0)
+        if ($ExitCode -ne 0)
         {
             $BypassPrompt = " - Add comment with text ``$($BypassNpmAuditViaCommentCommentContent)`` to bypass these warnings"
         }
