@@ -195,7 +195,7 @@ If ($OutdatedNpmModulesComment -ne "")
     if ($GitHubEvent -eq "pull_request")
     {
         $BypassPrompt = ""
-        if ($ExitCode -le 0)
+        if ($ExitCode -ne 0)
         {
             $BypassPrompt = " - Add comment with text ``$($BypassNpmAuditViaCommentCommentContent)`` to bypass these warnings"
         }
