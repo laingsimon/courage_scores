@@ -1,12 +1,8 @@
 ﻿import type { Config } from 'jest';
-import { createJsWithTsPreset } from 'ts-jest';
 
 /* istanbul ignore file */
 
-const presetConfig = createJsWithTsPreset({});
-
 export default {
-    ...presetConfig,
     testEnvironment: 'jest-environment-jsdom',
     testMatch: ['**/*.test.ts', '**/*.test.tsx'],
     maxWorkers: '50%',
