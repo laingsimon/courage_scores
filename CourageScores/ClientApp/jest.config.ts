@@ -21,4 +21,7 @@ export default {
         '!src/interfaces/models/**/*.ts',
     ],
     setupFiles: ['<rootDir>/setup.jest.js'],
+    transform: {
+        '^.+\\.(t|j)sx?$': '@swc/jest',
+    },
 } satisfies Config;
