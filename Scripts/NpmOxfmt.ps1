@@ -58,13 +58,19 @@ Write-Message "Running Oxfmt..."
 $null = Invoke-NpmCommand -Command "install"
 
 $OxfmtCheckResult = Invoke-NpxCommand -Command "oxfmt --check"
+Write-Message "oxfmt --check exit code: $($OxfmtCheckResult.ExitCode)"
 
 If ($OxfmtCheckResult.ExitCode -ne 0)
 {
+    Write-Message "oxfmt --check stdout:"
     Write-Message $OxfmtCheckResult.output
+    Write-Message "oxfmt --check stderr:"
     Write-Message $OxfmtCheckResult.error
 
     $OxfmtWriteResult = Invoke-NpxCommand -Command "oxfmt"
+    Write-Message "oxfmt exit code: $($OxfmtWriteResult.ExitCode)"
+    Write-Message "oxfmt stderr:"
+    Write-Message $OxfmtWriteResult.error
     $GitDiffContent = (git diff) -join "`n"
 
     $BypassInstruction="Add comment to this PR with the content **$($BypassNpmOxfmtViaCommentContent)** to bypass these checks when the workflow runs next"
