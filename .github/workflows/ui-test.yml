@@ -40,6 +40,10 @@ jobs:
         run: npm ci
         working-directory: ./CourageScores.BehaviouralTests/
 
+      - name: Type-check Playwright tests
+        run: npm run typecheck
+        working-directory: ./CourageScores.BehaviouralTests/
+
       - name: Run Oxfmt
         run: npm run format:check
         working-directory: ./CourageScores.BehaviouralTests/
