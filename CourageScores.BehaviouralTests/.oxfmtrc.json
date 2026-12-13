@@ -1,0 +1,12 @@
+{
+    "printWidth": 80,
+    "tabWidth": 4,
+    "singleQuote": true,
+    "bracketSameLine": true,
+    "trailingComma": "all",
+    "bracketSpacing": true,
+    "arrowParens": "always",
+    "singleAttributePerLine": false,
+    "endOfLine": "lf",
+    "ignorePatterns": ["tsconfig.json", "package.json", "package-lock.json"]
+}
