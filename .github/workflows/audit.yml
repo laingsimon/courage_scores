@@ -35,9 +35,9 @@ jobs:
         working-directory: ./CourageScores/ClientApp
         run: npm ci
 
-      - name: Run npm prettier
+      - name: Run npm oxfmt
         shell: pwsh
-        run: ../../Scripts/NpmPrettier.ps1
+        run: ../../Scripts/NpmOxfmt.ps1
         working-directory: ./CourageScores/ClientApp
         env:
           GITHUB_TOKEN: ${{ github.token }}

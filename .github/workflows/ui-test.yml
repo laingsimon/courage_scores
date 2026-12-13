@@ -40,8 +40,8 @@ jobs:
         run: npm ci
         working-directory: ./CourageScores.BehaviouralTests/
 
-      - name: Run prettier
-        run: npx prettier --check -- .
+      - name: Run Oxfmt
+        run: npm run format:check
         working-directory: ./CourageScores.BehaviouralTests/
 
       - name: Install Playwright Browsers

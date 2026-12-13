@@ -1,0 +1,23 @@
+{
+    "printWidth": 80,
+    "tabWidth": 4,
+    "singleQuote": true,
+    "bracketSameLine": true,
+    "trailingComma": "all",
+    "bracketSpacing": true,
+    "arrowParens": "always",
+    "singleAttributePerLine": false,
+    "endOfLine": "lf",
+    "ignorePatterns": [
+        "tsconfig.json",
+        "vite-env.d.ts",
+        "vite.config.ts",
+        "index.html",
+        "setup.jest.js",
+        "package.json",
+        "package-lock.json",
+        "public/*",
+        "src/interfaces/apis/*",
+        "src/interfaces/models/*"
+    ]
+}
