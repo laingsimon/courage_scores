@@ -99,7 +99,7 @@ public class LiveController : Controller
             return null;
         }
 
-        return DateTime.TryParseExact(value.ToString(), "R", null, DateTimeStyles.None, out var dateTime)
+        return DateTime.TryParseExact(value.ToString(), "R", CultureInfo.InvariantCulture, DateTimeStyles.None, out var dateTime)
             ? dateTime
             : null;
     }

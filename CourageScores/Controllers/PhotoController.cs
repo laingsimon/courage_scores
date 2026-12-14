@@ -43,7 +43,7 @@ public class PhotoController : Controller
         }
 
         var ifModifiedSinceHeader = Request.Headers.IfModifiedSince.ToString();
-        if (DateTime.TryParseExact(ifModifiedSinceHeader, "R", null, DateTimeStyles.None, out var ifModifiedSince) && ifModifiedSince <= photo.Updated)
+        if (DateTime.TryParseExact(ifModifiedSinceHeader, "R", CultureInfo.InvariantCulture, DateTimeStyles.None, out var ifModifiedSince) && ifModifiedSince <= photo.Updated)
         {
             // no change
             Response.StatusCode = StatusCodes.Status304NotModified;

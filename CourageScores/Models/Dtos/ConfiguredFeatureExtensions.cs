@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Globalization;
 using CourageScores.Services;
 
 namespace CourageScores.Models.Dtos;
@@ -22,7 +23,7 @@ public static class ConfiguredFeatureExtensions
         {
             if (typeof(T) == typeof(TimeSpan))
             {
-                return (T)(object)TimeSpan.Parse(feature.ConfiguredValue);
+                return (T)(object)TimeSpan.Parse(feature.ConfiguredValue, CultureInfo.InvariantCulture);
             }
 
             return (T)Convert.ChangeType(feature.ConfiguredValue, typeof(T));

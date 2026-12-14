@@ -1,3 +1,4 @@
+using System.Globalization;
 using CourageScores.Models.Cosmos.Game;
 using CourageScores.Models.Dtos.Division;
 using CourageScores.Tests.Services;
@@ -48,12 +49,12 @@ public class DivisionDataFilterTests
     {
         var filter = new DivisionDataFilter
         {
-            Date = DateTime.Parse(date),
+            Date = DateTime.Parse(date, CultureInfo.InvariantCulture),
             TeamId = Guid.Parse(teamId),
         };
         var game = new CosmosGame
         {
-            Date = DateTime.Parse(MatchingDate),
+            Date = DateTime.Parse(MatchingDate, CultureInfo.InvariantCulture),
             Home = new GameTeam
             {
                 Id = Guid.Parse(MatchingTeamId),
@@ -77,12 +78,12 @@ public class DivisionDataFilterTests
     {
         var filter = new DivisionDataFilter
         {
-            Date = DateTime.Parse(date),
+            Date = DateTime.Parse(date, CultureInfo.InvariantCulture),
             TeamId = Guid.Parse(teamId),
         };
         var game = new CosmosGame
         {
-            Date = DateTime.Parse(MatchingDate),
+            Date = DateTime.Parse(MatchingDate, CultureInfo.InvariantCulture),
             Home = new GameTeam
             {
                 Id = Guid.NewGuid(),
@@ -106,12 +107,12 @@ public class DivisionDataFilterTests
     {
         var filter = new DivisionDataFilter
         {
-            Date = DateTime.Parse(date),
+            Date = DateTime.Parse(date, CultureInfo.InvariantCulture),
             TeamId = Guid.Parse(teamId),
         };
         var tournament = new TournamentGame
         {
-            Date = DateTime.Parse(MatchingDate),
+            Date = DateTime.Parse(MatchingDate, CultureInfo.InvariantCulture),
             Sides =
             {
                 new TournamentSide
@@ -155,7 +156,7 @@ public class DivisionDataFilterTests
     {
         var filter1 = new DivisionDataFilter
         {
-            Date = date == null ? null : DateTime.Parse(date),
+            Date = date == null ? null : DateTime.Parse(date, CultureInfo.InvariantCulture),
             TeamId = teamId == null ? null : Guid.Parse(teamId),
             SeasonId = seasonId == null ? null : Guid.Parse(seasonId),
         };
@@ -165,7 +166,7 @@ public class DivisionDataFilterTests
         }
         var filter2 = new DivisionDataFilter
         {
-            Date = DateTime.Parse(MatchingDate),
+            Date = DateTime.Parse(MatchingDate, CultureInfo.InvariantCulture),
             DivisionId = { Guid.Parse(MatchingDivisionId) },
             SeasonId = Guid.Parse(MatchingSeasonId),
             TeamId = Guid.Parse(MatchingTeamId),

@@ -453,7 +453,7 @@ public class FeatureServiceTests
     {
         return new Feature(
             Guid.NewGuid(),
-            type.ToString().ToUpper(),
+            type.ToString().ToUpperInvariant(),
             "DESC",
             type,
             null,

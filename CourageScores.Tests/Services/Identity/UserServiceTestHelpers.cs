@@ -68,7 +68,7 @@ public partial class UserServiceTests
 
     private void SetupSessionIdCookies(string sessionId, string sessionVerification, bool featureEnabled = true)
     {
-        _serviceAccountSessionFeature.ConfiguredValue = featureEnabled.ToString().ToLower();
+        _serviceAccountSessionFeature.ConfiguredValue = featureEnabled.ToString().ToLowerInvariant();
         _requestCookies.Cookies[ServiceAccountSessionDto.ActivatedSessionIdCookieName] = sessionId;
         _requestCookies.Cookies[ServiceAccountSessionDto.SessionVerificationCookieName] = sessionVerification;
     }

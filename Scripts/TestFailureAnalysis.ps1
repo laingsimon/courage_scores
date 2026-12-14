@@ -68,7 +68,7 @@ function Get-Logs($Url)
 
     $DotNetResults = Get-ChildItem -Path $ExtractPath -Filter "*build*with-dotnet.txt" | Get-DotNetFailures
     $TypescriptBuildFailures = Get-ChildItem -Path $ExtractPath -Filter "*publish*with-dotnet.txt" | Get-TypescriptBuildFailures
-    $PrettierFormattingFailures = Get-ChildItem -Path $ExtractPath -Filter "*publish*with-dotnet.txt" | Get-PrettierFormattingFailures
+    $OxfmtFormattingFailures = Get-ChildItem -Path $ExtractPath -Filter "*publish*with-dotnet.txt" | Get-OxfmtFormattingFailures
 
     if (!($TypescriptBuildFailures -like "*error*npm run build*"))
     {
@@ -77,7 +77,7 @@ function Get-Logs($Url)
 
     $BehaviouralJestResults = Get-ChildItem -Path $ExtractPath -Filter "*ui_tests*with-playwright.txt" | Get-PlaywrightMessages
 
-    return $DotNetResults,$PrettierFormattingFailures,$TypescriptBuildFailures,$JestResults,$BehaviouralJestResults
+    return $DotNetResults,$OxfmtFormattingFailures,$TypescriptBuildFailures,$JestResults,$BehaviouralJestResults
 }
 
 function Get-LinesBetween($Path, $Start, $End, [switch] $InclusiveStart, [switch] $InclusiveEnd)
@@ -162,21 +162,15 @@ function Get-TypescriptBuildFailures([Parameter(ValueFromPipeline)] $Path)
     }
 }
 
-function Get-PrettierFormattingFailures([Parameter(ValueFromPipeline)] $Path)
+function Get-OxfmtFormattingFailures([Parameter(ValueFromPipeline)] $Path)
 {
     process {
-        $BuildLines = Get-LinesBetween -Path $Path -Start "*Checking formatting..." -End "*Code style issues*" -InclusiveStart -InclusiveEnd | Remove-Timestamp | Where-Object { $_.Trim() -ne "" }
-        $IncorrectlyFormattedFiles = ($BuildLines | Where-Object { $_ -like "*[warn] *" }).Count
-        $AllFilesFormattedCorrectly = ($BuildLines | Where-Object { $_ -like "*All matched files use Prettier code style!" }).Count -ge 1
+        $BuildLines = Get-LinesBetween -Path $Path -Start "*Checking formatting..." -End "*Finished in*" -InclusiveStart -InclusiveEnd | Remove-Timestamp | Where-Object { $_.Trim() -ne "" }
+        $HasFormattingFailures = ($BuildLines | Where-Object { $_ -like "*Format issues found*" }).Count -gt 0
 
-        if ($AllFilesFormattedCorrectly)
+        if ($HasFormattingFailures)
         {
-            return
-        }
-
-        if ($IncorrectlyFormattedFiles -gt 0)
-        {
-            Write-Output "#### Prettier check:`n$($CodeBlock)`n$($BuildLines -join "`n")`n$($CodeBlock)"
+            Write-Output "#### Oxfmt check:`n$($CodeBlock)`n$($BuildLines -join "`n")`n$($CodeBlock)"
         }
     }
 }

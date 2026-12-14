@@ -346,8 +346,8 @@ public class FinalsNightReport : CompositeReport
         [EnumeratorCancellation] CancellationToken token)
     {
         var orderedDivisions = divisionOrder == DivisionOrder.Ascending
-            ? divisions.OrderBy(d => d.Name)
-            : divisions.OrderByDescending(d => d.Name);
+            ? divisions.OrderBy(d => d.Name, StringComparer.OrdinalIgnoreCase)
+            : divisions.OrderByDescending(d => d.Name, StringComparer.OrdinalIgnoreCase);
         foreach (var division in orderedDivisions)
         {
             token.ThrowIfCancellationRequested();

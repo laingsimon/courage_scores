@@ -2,10 +2,15 @@
   "devDependencies": {
     "@playwright/test": "^1.61.1",
     "@types/node": "^26.6.4",
-    "eslint": "^10.16.0",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
     "playwright": "^1.61.1",
-    "prettier": "^3.6.2",
-    "typescript": "^6.0.3",
-    "typescript-eslint": "^8.74.0"
+    "typescript": "^7.0.2"
+  },
+  "scripts": {
+    "lint": "oxlint",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "typecheck": "tsc --noEmit"
   }
 }

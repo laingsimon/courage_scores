@@ -13,30 +13,25 @@
     "react-markdown": "^10.1.0",
     "react-router-bootstrap": "^0.26.3",
     "remark-gfm": "^4.0.1",
-    "vite": "^8.4.1"
+    "vite": "^8.4.2"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
     "@jest/globals": "^30.4.1",
+    "@swc/core": "^1.16.30",
+    "@swc/jest": "^0.2.39",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.14",
     "@types/jest": "^30.0.0",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-basic-ssl": "^2.3.0",
-    "eslint": "^10.16.0",
-    "eslint-plugin-react-hooks": "^7.1.1",
-    "eslint-plugin-react-refresh": "^0.5.8",
-    "globals": "^17.15.0",
     "jest": "^30.5.2",
     "jest-environment-jsdom": "^30.5.2",
-    "prettier": "3.10.2",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
     "react": "^19.0.0",
     "react-dom": "^19.3.1",
-    "ts-jest": "^29.4.15",
-    "ts-node": "^10.9.2",
-    "typescript": "^6.0.3",
-    "typescript-eslint": "^8.74.0",
+    "typescript": "^7.0.2",
     "vite-plugin-circular-dependency": "^0.6.0"
   },
   "overrides": {
@@ -48,17 +43,15 @@
   },
   "scripts": {
     "start": "vite",
+    "lint": "oxlint",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
     "compile-ts": "tsc",
     "build": "tsc && vite build --emptyOutDir",
     "preview": "vite preview",
     "test": "env TZ=Europe/London node node_modules/jest/bin/jest.js",
     "test-experimental": "env TZ=Europe/London node --no-warnings --experimental-vm-modules node_modules/jest/bin/jest.js",
     "compile-and-test": "tsc && env TZ=Europe/London node node_modules/jest/bin/jest.js"
-  },
-  "eslintConfig": {
-    "extends": [
-      "react-app"
-    ]
   },
   "browserslist": {
     "production": [
@@ -71,5 +64,10 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
+  },
+  "allowScripts": {
+    "@swc/core@1.16.30": true,
+    "@parcel/watcher@2.6.0": true,
+    "unrs-resolver@1.12.2": true
   }
 }

@@ -90,7 +90,7 @@ public class DivisionDataDtoFactory : IDivisionDataDtoFactory
                 .OrderByDescending(t => t.Points)
                 .ThenByDescending(t => t.FixturesWon)
                 .ThenByDescending(t => t.Difference)
-                .ThenBy(t => t.Name)
+                .ThenBy(t => t.Name, StringComparer.OrdinalIgnoreCase)
                 .ApplyRanks()
                 .ToList(),
             Fixtures = await GetFixtures(context, divisions, includeProposals, userAccessContext, token)
@@ -104,7 +104,7 @@ public class DivisionDataDtoFactory : IDivisionDataDtoFactory
                 .ThenByDescending(p => p.Triples.MatchesPlayed)
                 .ThenByDescending(p => p.OneEighties)
                 .ThenByDescending(p => p.Over100Checkouts)
-                .ThenBy(p => p.Name)
+                .ThenBy(p => p.Name, StringComparer.OrdinalIgnoreCase)
                 .ApplyRanks()
                 .ToList(),
             Season = context.Season,
@@ -166,7 +166,7 @@ public class DivisionDataDtoFactory : IDivisionDataDtoFactory
             case 0:
                 return "<0 divisions>";
             default:
-                return string.Join(" & ", divisions.OrderBy(d => d?.Name).Select(d => d?.Name ?? d?.Id.ToString()));
+                return string.Join(" & ", divisions.OrderBy(d => d?.Name, StringComparer.OrdinalIgnoreCase).Select(d => d?.Name ?? d?.Id.ToString()));
         }
     }
 

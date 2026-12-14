@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Runtime.CompilerServices;
 using CourageScores.Common;
 using CourageScores.Models;
@@ -160,11 +161,11 @@ public class FeatureService : IFeatureService
             case Feature.FeatureValueType.Boolean:
                 return bool.TryParse(configuredFeature.ConfiguredValue, out _);
             case Feature.FeatureValueType.Decimal:
-                return decimal.TryParse(configuredFeature.ConfiguredValue, out _);
+                return decimal.TryParse(configuredFeature.ConfiguredValue, CultureInfo.InvariantCulture, out _);
             case Feature.FeatureValueType.Integer:
                 return int.TryParse(configuredFeature.ConfiguredValue, out _);
             case Feature.FeatureValueType.TimeSpan:
-                return TimeSpan.TryParse(configuredFeature.ConfiguredValue, out _);
+                return TimeSpan.TryParse(configuredFeature.ConfiguredValue, CultureInfo.InvariantCulture, out _);
             case Feature.FeatureValueType.Unknown:
             case Feature.FeatureValueType.String:
                 return true;
