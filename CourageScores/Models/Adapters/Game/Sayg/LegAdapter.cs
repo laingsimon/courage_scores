@@ -29,7 +29,7 @@ public class LegAdapter : ISimpleAdapter<Leg, LegDto>
             Away = await _legCompetitorScoreAdapter.Adapt(awayAdapterContext, context, token),
             StartingScore = model.StartingScore,
             PlayerSequence = await model.PlayerSequence.SelectAsync(ps => _playerSequenceAdapter.Adapt(ps, context, token)).ToList(),
-            CurrentThrow = model.CurrentThrow?.ToString().ToLower(),
+            CurrentThrow = model.CurrentThrow?.ToString().ToLowerInvariant(),
         };
     }
 

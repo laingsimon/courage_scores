@@ -16,7 +16,7 @@ public class DataBrowserRepository<T> : IDataBrowserRepository<T>
 
     public async IAsyncEnumerable<T> GetAll(string tableName, [EnumeratorCancellation] CancellationToken token)
     {
-        tableName = tableName.Trim().ToLower();
+        tableName = tableName.Trim().ToLowerInvariant();
 
         if (!await TableExists(tableName, token))
         {
@@ -31,7 +31,7 @@ public class DataBrowserRepository<T> : IDataBrowserRepository<T>
 
     public async Task<T?> GetItem(string tableName, Guid id, CancellationToken token)
     {
-        tableName = tableName.Trim().ToLower();
+        tableName = tableName.Trim().ToLowerInvariant();
 
         if (!await TableExists(tableName, token))
         {

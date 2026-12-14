@@ -59,7 +59,7 @@ public class AsyncEnumerableExtensionsTests
         };
         var items = TestUtilities.AsyncEnumerable(itemA, itemB);
 
-        var result = await items.SelectAsync(x => x.Name.ToUpper()).ToList();
+        var result = await items.SelectAsync(x => x.Name.ToUpperInvariant()).ToList();
 
         Assert.That(result, Is.Not.Null);
         Assert.That(result.Count, Is.EqualTo(2));
@@ -211,6 +211,6 @@ public class AsyncEnumerableExtensionsTests
 
     private static Task<string> NameToUpper(Item item)
     {
-        return Task.FromResult(item.Name.ToUpper());
+        return Task.FromResult(item.Name.ToUpperInvariant());
     }
 }

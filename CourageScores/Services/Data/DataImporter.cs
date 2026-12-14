@@ -70,7 +70,7 @@ public class DataImporter : IDataImporter
             }
             catch (CosmosException exc)
             {
-                var indexOfClosingBrace = exc.ResponseBody?.IndexOf("}");
+                var indexOfClosingBrace = exc.ResponseBody?.IndexOf("}", StringComparison.OrdinalIgnoreCase);
                 var subString = indexOfClosingBrace > 0
                     ? exc.ResponseBody?.Substring(0, Math.Min(250, indexOfClosingBrace.Value) + 1)
                     : exc.ResponseBody?.Substring(0, 250);

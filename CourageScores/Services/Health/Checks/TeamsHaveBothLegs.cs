@@ -1,4 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
+using System.Globalization;
 using CourageScores.Common;
 using CourageScores.Models.Dtos.Division;
 using CourageScores.Models.Dtos.Health;
@@ -25,7 +26,10 @@ public class TeamsHaveBothLegs : ISeasonHealthCheck
 
     private static async Task<HealthCheckResultDto> CheckDivision(DivisionHealthDto division)
     {
-        var teamResults = await division.Teams.OrderBy(t => t.Name).SelectAsync(t => CheckTeam(division, t)).ToList();
+        var teamResults = await division.Teams
+            .OrderBy(t => t.Name, StringComparer.OrdinalIgnoreCase)
+            .SelectAsync(t => CheckTeam(division, t))
+            .ToList();
         return teamResults.Aggregate(
             new HealthCheckResultDto
             {
@@ -36,8 +40,15 @@ public class TeamsHaveBothLegs : ISeasonHealthCheck
 
     private static async Task<HealthCheckResultDto> CheckTeam(DivisionHealthDto division, DivisionTeamDto team)
     {
-        var allFixtures = division.Dates.SelectMany(fd => fd.Fixtures).OrderBy(f => f.HomeTeam).ThenBy(f => f.AwayTeam).ToList();
-        var allOtherTeams = division.Teams.Except([team]).OrderBy(t => t.Name).ToList();
+        var allFixtures = division.Dates
+            .SelectMany(fd => fd.Fixtures)
+            .OrderBy(f => f.HomeTeam, StringComparer.OrdinalIgnoreCase)
+            .ThenBy(f => f.AwayTeam, StringComparer.OrdinalIgnoreCase)
+            .ToList();
+        var allOtherTeams = division.Teams
+            .Except([team])
+            .OrderBy(t => t.Name, StringComparer.OrdinalIgnoreCase)
+            .ToList();
 
         return (await allOtherTeams.SelectAsync(otherTeam => CheckLegs(division, allFixtures, team, otherTeam)).ToList())
             .Aggregate(
@@ -73,7 +84,7 @@ public class TeamsHaveBothLegs : ISeasonHealthCheck
                     Success = false,
                     Warnings =
                     {
-                        $"{division.Name}: Multiple fixtures for {team1.Name} vs {team2.Name} ({string.Join(", ", homeLegs.Select(l => l.Date.ToString("d MMM")))})",
+                        $"{division.Name}: Multiple fixtures for {team1.Name} vs {team2.Name} ({string.Join(", ", homeLegs.Select(l => l.Date.ToString("d MMM", CultureInfo.InvariantCulture)))})",
                     },
                 });
         }

@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using System.Globalization;
+using System.Text;
 
 namespace CourageScores.StubCosmos.Query.Tokeniser;
 
@@ -33,8 +34,7 @@ internal class NumberTokenBuilder : ITokenBuilder
             return new CommentTokenBuilder(multiLine: false);
         }
 
-        var isDecimal = double.TryParse(_content.ToString(), out _);
-        if (!isDecimal)
+        if (!double.TryParse(_content.ToString(), CultureInfo.InvariantCulture, out _))
         {
             return TokeniserException.SyntaxError<ITokenBuilder>(context, $"{_content} is not a valid number");
         }

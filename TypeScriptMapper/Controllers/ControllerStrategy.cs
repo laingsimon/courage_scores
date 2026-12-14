@@ -76,7 +76,7 @@ public class ControllerStrategy : IStrategy
         await writer.WriteLineAsync("        this.http = http;");
         await writer.WriteLineAsync("    }");
 
-        foreach (var member in controller.Members.OfType<IRouteMethod>().OrderBy(m => m.Name))
+        foreach (var member in controller.Members.OfType<IRouteMethod>().OrderBy(m => m.Name, StringComparer.OrdinalIgnoreCase))
         {
             if (token.IsCancellationRequested)
             {
@@ -125,7 +125,7 @@ public class ControllerStrategy : IStrategy
         var queryStringSuffix = queryParameter != null ? $"?${{new URLSearchParams({queryParameter.Name} as Record<string, string>).toString()}}" : "";
         var headers = $"{{{GetHeaders(method.Headers)}}}";
 
-        return $"return this.http.{httpMethod.ToLower()}(`{url}{queryStringSuffix}`, {headers}{body});";
+        return $"return this.http.{httpMethod.ToLowerInvariant()}(`{url}{queryStringSuffix}`, {headers}{body});";
     }
 
     private static string GetHeaders(IEnumerable<AddHeaderAttribute> headers)
@@ -193,7 +193,7 @@ public class ControllerStrategy : IStrategy
     {
         await writer.WriteLineAsync($"export interface {controller.Name} {{");
 
-        foreach (var member in controller.Members.OfType<IRouteMethod>().OrderBy(m => m.Name))
+        foreach (var member in controller.Members.OfType<IRouteMethod>().OrderBy(m => m.Name, StringComparer.OrdinalIgnoreCase))
         {
             if (token.IsCancellationRequested)
             {
@@ -221,7 +221,11 @@ public class ControllerStrategy : IStrategy
             await writer.WriteLineAsync("import {Settings} from '../../api/settings.ts';");
         }
 
-        foreach (var import in controller.Types.SelectMany(t => t.GetImports()).Where(i => i.RelativePath != null).DistinctBy(t => t.RelativePath).OrderBy(i => i.Name))
+        foreach (var import in controller.Types
+                     .SelectMany(t => t.GetImports())
+                     .Where(i => i.RelativePath != null)
+                     .DistinctBy(t => t.RelativePath)
+                     .OrderBy(i => i.Name, StringComparer.OrdinalIgnoreCase))
         {
             if (token.IsCancellationRequested)
             {

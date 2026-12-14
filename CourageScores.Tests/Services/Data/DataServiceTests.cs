@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Security.Cryptography;
 using AutoFixture;
 using CourageScores.Models.Dtos.Data;
@@ -308,7 +309,7 @@ public class DataServiceTests
         var result = await _dataService.BackupData(GetBackupDataRequestDto(), _token);
 
         result.AssertSuccessful();
-        var now = DateTime.UtcNow.ToString("yyyy-MM-ddT");
+        var now = DateTime.UtcNow.ToString("yyyy-MM-ddT", CultureInfo.InvariantCulture);
         _blobStorageRepository.Verify(r => r.Write("backup", It.IsRegex($@"Backup_{now}\d{{2}}-\d{{2}}\.zip"), result.Result!.Zip!, _token));
         _userService.Verify(s => s.Login(It.Is<UserDto>(u => u.AccessLevels.Keys.SequenceEqual(new[] { AccessOption.ExportData })), _token));
         _userSession?.Verify(s => s.Dispose());

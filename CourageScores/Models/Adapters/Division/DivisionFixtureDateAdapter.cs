@@ -55,7 +55,7 @@ public class DivisionFixtureDateAdapter : IDivisionFixtureDateAdapter
         {
             Date = date,
             Fixtures = (await FixturesPerDate(gamesForDate, season, teams, includeFixtureProposals, otherFixturesForDate, teamIdToDivisionLookup, token).ToList())
-                .OrderBy(f => f.HomeTeam.Name).ToList(),
+                .OrderBy(f => f.HomeTeam.Name, StringComparer.OrdinalIgnoreCase).ToList(),
             TournamentFixtures = await TournamentFixturesPerDate(tournamentGamesForDate, teams, canCreateTournaments && gamesForDate.Count == 0 && includeProposals, userAccessContext, token)
                 .OrderByAsync(f => f.Address).ToList(),
             Notes = notesForDate.ToList(),

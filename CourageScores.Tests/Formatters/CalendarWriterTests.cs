@@ -1,8 +1,10 @@
-﻿using AutoFixture;
+﻿using System.Globalization;
+using AutoFixture;
 using CourageScores.Formatters;
 using Microsoft.AspNetCore.Http;
 using Moq;
 using NUnit.Framework;
+using Calendar = CourageScores.Formatters.Calendar;
 
 namespace CourageScores.Tests.Formatters;
 
@@ -117,7 +119,7 @@ public class CalendarWriterTests
         var calendar = new Calendar
         {
             RefreshInterval = interval != null
-                ? TimeSpan.Parse(interval)
+                ? TimeSpan.Parse(interval, CultureInfo.InvariantCulture)
                 : null,
         };
 

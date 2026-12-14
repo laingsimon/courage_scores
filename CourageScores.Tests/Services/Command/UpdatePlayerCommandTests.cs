@@ -346,7 +346,7 @@ public class UpdatePlayerCommandTests
             Name = "Another Player  "
         };
         _teamSeason.Players.Add(anotherPlayer);
-        _update.Name = anotherPlayer.Name.ToLower() + "     ";
+        _update.Name = anotherPlayer.Name.ToLowerInvariant() + "     ";
 
         var result = await _command
             .ForPlayer(_teamPlayer.Id)

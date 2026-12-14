@@ -13,7 +13,7 @@ public abstract class CosmosDbRepository<T> where T : CosmosEntity
 
     protected CosmosDbRepository(Database database)
     {
-        TableName = typeof(T).Name.ToLower();
+        TableName = typeof(T).Name.ToLowerInvariant();
         _container = new Lazy<Container>(() => database.CreateContainerIfNotExistsAsync(TableName, "/id").Result);
     }
 

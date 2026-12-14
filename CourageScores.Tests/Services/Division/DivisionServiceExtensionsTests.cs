@@ -30,7 +30,7 @@ public class DivisionServiceExtensionsTests
         };
 
         // ReSharper disable once ReturnValueOfPureMethodIsNotUsed
-        players.OrderBy(p => p.Name).ApplyRanks().ToList();
+        players.OrderBy(p => p.Name, StringComparer.OrdinalIgnoreCase).ApplyRanks().ToList();
 
         Assert.That(playerA.Rank, Is.EqualTo(1));
         Assert.That(playerB.Rank, Is.EqualTo(2));
@@ -59,7 +59,7 @@ public class DivisionServiceExtensionsTests
             playerC,
         };
 
-        var result = players.OrderBy(p => p.Name).ApplyRanks().ToList();
+        var result = players.OrderBy(p => p.Name, StringComparer.OrdinalIgnoreCase).ApplyRanks().ToList();
 
         Assert.That(result, Is.EqualTo(players));
     }
