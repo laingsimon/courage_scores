@@ -1,30 +1,49 @@
-Function Invoke-NpmCommand([string] $Command)
+Function Invoke-Process([string] $FileName, [string] $Arguments)
 {
-    $currentDirectory = (Get-Item .).FullName
-
     $processStartInfo = [System.Diagnostics.ProcessStartInfo]::new()
-    $processStartInfo.WorkingDirectory = $currentDirectory
+    $processStartInfo.WorkingDirectory = (Get-Item .).FullName
     $processStartInfo.CreateNoWindow = $true
-    $processStartInfo.FileName = Get-PathToNpm
-    $processStartInfo.Arguments = $Command
+    $processStartInfo.FileName = $FileName
+    $processStartInfo.Arguments = $Arguments
     $processStartInfo.RedirectStandardOutput = $true
     $processStartInfo.RedirectStandardError = $true
     $processStartInfo.UseShellExecute = $false
+
     $process = [System.Diagnostics.Process]::new()
     $process.StartInfo = $processStartInfo
     $success = $process.Start()
-    $stdOut = $process.StandardOutput.ReadToEnd()
-    $stdErr = $process.StandardError.ReadToEnd()
-    $exitCode = $process.ExitCode
+
+    if ($success)
+    {
+        $stdOutTask = $process.StandardOutput.ReadToEndAsync()
+        $stdErrTask = $process.StandardError.ReadToEndAsync()
+        $process.WaitForExit()
+        $stdOut = $stdOutTask.GetAwaiter().GetResult()
+        $stdErr = $stdErrTask.GetAwaiter().GetResult()
+        $exitCode = $process.ExitCode
+    }
+    else
+    {
+        $stdOut = ""
+        $stdErr = ""
+        $exitCode = $null
+    }
+
+    $process.Dispose()
 
     return @{
         success = $success;
         output = $stdOut;
         error = $stdErr;
-        exitCode = $exitCode;
+        ExitCode = $exitCode;
         workingDirectory = $processStartInfo.WorkingDirectory
         path = $processStartInfo.FileName
     }
+}
+
+Function Invoke-NpmCommand([string] $Command)
+{
+    return Invoke-Process -FileName (Get-PathToNpm) -Arguments $Command
 }
 
 Function Get-PathToNpm()
@@ -36,31 +55,7 @@ Function Get-PathToNpm()
 
 Function Invoke-NpxCommand([string] $Command)
 {
-    $currentDirectory = (Get-Item .).FullName
-
-    $processStartInfo = [System.Diagnostics.ProcessStartInfo]::new()
-    $processStartInfo.WorkingDirectory = $currentDirectory
-    $processStartInfo.CreateNoWindow = $true
-    $processStartInfo.FileName = Get-PathToNpx
-    $processStartInfo.Arguments = $Command
-    $processStartInfo.RedirectStandardOutput = $true
-    $processStartInfo.RedirectStandardError = $true
-    $processStartInfo.UseShellExecute = $false
-    $process = [System.Diagnostics.Process]::new()
-    $process.StartInfo = $processStartInfo
-    $success = $process.Start()
-    $stdOut = $process.StandardOutput.ReadToEnd()
-    $stdErr = $process.StandardError.ReadToEnd()
-    $exitCode = $process.ExitCode
-
-    return @{
-        success = $success;
-        output = $stdOut;
-        error = $stdErr;
-        exitCode = $exitCode;
-        workingDirectory = $processStartInfo.WorkingDirectory
-        path = $processStartInfo.FileName
-    }
+    return Invoke-Process -FileName (Get-PathToNpx) -Arguments $Command
 }
 
 Function Get-PathToNpx()
