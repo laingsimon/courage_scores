@@ -21,7 +21,7 @@ Function Invoke-NpmCommand([string] $Command)
         success = $success;
         output = $stdOut;
         error = $stdErr;
-        exitCode = $exitCode;
+        ExitCode = $exitCode;
         workingDirectory = $processStartInfo.WorkingDirectory
         path = $processStartInfo.FileName
     }
@@ -57,7 +57,7 @@ Function Invoke-NpxCommand([string] $Command)
         success = $success;
         output = $stdOut;
         error = $stdErr;
-        exitCode = $exitCode;
+        ExitCode = $exitCode;
         workingDirectory = $processStartInfo.WorkingDirectory
         path = $processStartInfo.FileName
     }
