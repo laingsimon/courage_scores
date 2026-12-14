@@ -93,7 +93,9 @@ public class DtoStrategy : IStrategy
 
         await writer.WriteLineAsync($"export interface {name}{extends} {{");
 
-        foreach (var member in type.Members.OfType<TypeScriptProperty>().OrderBy(m => m.Name))
+        foreach (var member in type.Members
+                     .OfType<TypeScriptProperty>()
+                     .OrderBy(m => m.Name, StringComparer.OrdinalIgnoreCase))
         {
             if (token.IsCancellationRequested)
             {
@@ -136,7 +138,11 @@ public class DtoStrategy : IStrategy
         var importWritten = false;
 
         var types = type.Members.OfType<TypeScriptProperty>().SelectMany(p => p.Types).Concat(type.GenericArguments.Select(ga => ga.Type));
-        foreach (var import in types.SelectMany(t => t.GetImports()).Where(i => i.RelativePath != null).DistinctBy(t => t.RelativePath).OrderBy(i => i.Name))
+        foreach (var import in types
+                     .SelectMany(t => t.GetImports())
+                     .Where(i => i.RelativePath != null)
+                     .DistinctBy(t => t.RelativePath)
+                     .OrderBy(i => i.Name, StringComparer.OrdinalIgnoreCase))
         {
             if (token.IsCancellationRequested)
             {

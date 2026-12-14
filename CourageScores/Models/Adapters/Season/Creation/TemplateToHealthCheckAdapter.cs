@@ -99,7 +99,7 @@ public class TemplateToHealthCheckAdapter : ISimpleOnewayAdapter<Template, Seaso
 
                 var address = string.Join(
                     " & ",
-                    teamsWithSameAddress.Select(t => t.Name).Concat(sharedAddress).Distinct().OrderBy(a => a));
+                    teamsWithSameAddress.Select(t => t.Name).Concat(sharedAddress).Distinct().OrderBy(a => a, StringComparer.OrdinalIgnoreCase));
 
                 foreach (var otherTeam in teamsWithSameAddress.Concat(teamsForSharedAddress.Where(t => t != null)).Distinct())
                 {

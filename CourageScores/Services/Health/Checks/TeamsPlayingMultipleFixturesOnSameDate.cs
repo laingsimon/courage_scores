@@ -25,7 +25,10 @@ public class TeamsPlayingMultipleFixturesOnSameDate : ISeasonHealthCheck
 
     private static async Task<HealthCheckResultDto> CheckDivision(DivisionHealthDto division)
     {
-        var teamResults = await division.Teams.OrderBy(t => t.Name).SelectAsync(t => CheckTeam(division, t)).ToList();
+        var teamResults = await division.Teams
+            .OrderBy(t => t.Name, StringComparer.OrdinalIgnoreCase)
+            .SelectAsync(t => CheckTeam(division, t))
+            .ToList();
         return teamResults.Aggregate(
             new HealthCheckResultDto
             {

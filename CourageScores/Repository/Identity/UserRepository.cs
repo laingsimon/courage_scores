@@ -17,7 +17,7 @@ public class UserRepository : IUserRepository
     public UserRepository(Database database, IAccessLevelAdapter accessLevelAdapter)
     {
         _accessLevelAdapter = accessLevelAdapter;
-        _tableName = nameof(User).ToLower();
+        _tableName = nameof(User).ToLowerInvariant();
         _container = new Lazy<Container>(() =>
             database.CreateContainerIfNotExistsAsync(_tableName, "/emailAddress").Result);
     }

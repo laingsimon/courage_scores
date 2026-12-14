@@ -158,7 +158,7 @@ public class SeasonTemplateService : ISeasonTemplateService
     private async Task<TemplateMatchContext> CreateContext(SeasonDto season, ProposalRequestDto request, CancellationToken token)
     {
         var divisions = await season.Divisions
-            .OrderBy(d => d.Name)
+            .OrderBy(d => d.Name, StringComparer.OrdinalIgnoreCase)
             .SelectAsync(d =>
                 _divisionService.GetDivisionData(
                     new DivisionDataFilter { DivisionId = { d.Id }, SeasonId = season.Id, ExcludeProposals = true },

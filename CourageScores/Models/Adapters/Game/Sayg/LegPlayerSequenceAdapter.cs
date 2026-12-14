@@ -10,7 +10,7 @@ public class LegPlayerSequenceAdapter : ISimpleAdapter<LegPlayerSequence, LegPla
     {
         return Task.FromResult(new LegPlayerSequenceDto
         {
-            Value = model.Value.ToString().ToLower(),
+            Value = model.Value.ToString().ToLowerInvariant(),
             Text = model.Text,
         });
     }
