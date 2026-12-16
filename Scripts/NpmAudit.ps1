@@ -179,7 +179,10 @@ If ($ExitCode -eq 0 -and ($SilencedVulnerabilitiesShouldBeRemoved -eq $true -or 
 
 if ($ExitCode -eq 0)
 {
-    Write-LogMessage "No vulnerabilities - **$($Ignored.Count) ignored**"
+    if ($Ignored.Count -gt 0)
+    {
+        Write-LogMessage "No vulnerabilities - **$($Ignored.Count) ignored**"
+    }
     $script:Status = " :white_check_mark: Success"
 }
 
