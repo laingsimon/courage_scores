@@ -30,7 +30,7 @@ Function Extract-Vulnerabilities($NpmAuditResult)
     if ($NpmAuditResult.ExitCode -eq 0)
     {
         # no vulnerabilities, exit early
-        if ($SilencedVulnerabilities -ne $null -and $SilencedVulnerabilities.Count -ge 0)
+        if ($SilencedVulnerabilities -ne $null -and $SilencedVulnerabilities.Count -ge 0 -and $AllowRedundantSilencedVulnerabilities -ne $true)
         {
             # some vulnerabilities are needlessly silenced
             Write-LogMessage "All vulnerabilies should be removed from the [silenced-vulnerabilities list]($($SilencedVulnerabilitiesUrl)): $($SilencedVulnerabilities.Keys)"
