@@ -13,7 +13,7 @@
     "react-markdown": "^10.1.0",
     "react-router-bootstrap": "^0.26.3",
     "remark-gfm": "^4.0.1",
-    "vite": "^8.4.2"
+    "vite": "^8.4.3"
   },
   "devDependencies": {
     "@jest/globals": "^30.4.1",
