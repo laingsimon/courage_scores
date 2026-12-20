@@ -9,6 +9,7 @@
     api,
     user,
     noop,
+    relativeUri,
 } from '../../helpers/tests.tsx';
 import { createTemporaryId } from '../../helpers/projection.ts';
 import { AdminContainer } from './AdminContainer.tsx';
@@ -20,11 +21,13 @@ import { IClientActionResultDto } from '../common/IClientActionResultDto.ts';
 import { QueryResponseDto } from '../../interfaces/models/dtos/Query/QueryResponseDto.ts';
 import { renderDate } from '../../helpers/rendering.ts';
 
-const mockedUsedNavigate = jest.fn();
-const mockedClipboardWrite = jest.fn();
+const { mockedUsedNavigate } = vi.hoisted(() => ({
+    mockedUsedNavigate: vi.fn(),
+}));
+const mockedClipboardWrite = vi.fn();
 
-jest.mock('react-router', () => ({
-    ...jest.requireActual('react-router'),
+vi.mock('react-router', async (importOriginal) => ({
+    ...(await importOriginal<typeof import('react-router')>()),
     useNavigate: () => mockedUsedNavigate,
 }));
 
@@ -57,7 +60,7 @@ describe('Query', () => {
     });
 
     beforeEach(() => {
-        jest.resetAllMocks();
+        vi.resetAllMocks();
         requestedData = null;
         apiResponse = null;
         apiException = null;
@@ -250,7 +253,7 @@ describe('Query', () => {
                 links.map((a) => a?.element<HTMLAnchorElement>().href),
             ).toEqual([
                 undefined,
-                'http://localhost/somewhere-relative',
+                relativeUri('/somewhere-relative'),
                 'http://somewhere-absolute/',
                 'https://somewhere-absolute/',
             ]);
@@ -433,7 +436,7 @@ describe('Query', () => {
 
         it('produces tsv with results', async () => {
             const id = '3cb254cd-a60b-4a6e-9c11-89d5d98e56e3';
-            const url = 'http://localhost/somewhere';
+            const url = relativeUri('/somewhere');
             const date = '2026-01-02T03:04:05.006Z';
             const text = 'some text';
             const object = { subProperty: 'value ' };

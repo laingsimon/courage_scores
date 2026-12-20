@@ -4,6 +4,7 @@ import {
     brandingProps,
     cleanUp,
     iocProps,
+    relativeUri,
     renderApp,
     TestContext,
     user,
@@ -199,7 +200,7 @@ describe('Tv', () => {
             const items = context.all('.list-group-item');
             expect(
                 items.map((i) => i.element<HTMLAnchorElement>().href),
-            ).toEqual(['http://localhost/match/ID']);
+            ).toEqual([relativeUri('/match/ID')]);
         });
 
         it('renders websocket connections', async () => {

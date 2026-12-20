@@ -5,6 +5,7 @@ import {
     cleanUp,
     ErrorState,
     iocProps,
+    relativeUri,
     renderApp,
     TestContext,
     user,
@@ -276,7 +277,9 @@ describe('DivisionPlayer', () => {
                     .required('a')
                     .element<HTMLAnchorElement>();
                 expect(link.href).toEqual(
-                    `http://localhost/division/${division.name}/player:${player.name}@${player.team}/${season.name}`,
+                    relativeUri(
+                        `/division/${division.name}/player:${player.name}@${player.team}/${season.name}`,
+                    ),
                 );
             });
 
@@ -303,7 +306,9 @@ describe('DivisionPlayer', () => {
                     .required('a')
                     .element<HTMLAnchorElement>();
                 expect(link.href).toEqual(
-                    `http://localhost/division/${division.name}/team:${player.team}/${season.name}`,
+                    relativeUri(
+                        `/division/${division.name}/team:${player.team}/${season.name}`,
+                    ),
                 );
             });
 

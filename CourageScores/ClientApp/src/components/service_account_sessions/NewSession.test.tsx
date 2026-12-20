@@ -6,6 +6,7 @@ import {
     cleanUp,
     ErrorState,
     iocProps,
+    relativeUri,
     renderApp,
     TestContext,
     user,
@@ -20,10 +21,12 @@ import { ActivateSessionRequestDto } from '../../interfaces/models/dtos/Identity
 import { IAppContainerProps } from '../common/AppContainer.tsx';
 import { UserDto } from '../../interfaces/models/dtos/Identity/UserDto';
 
-const mockedUsedNavigate = jest.fn();
+const { mockedUsedNavigate } = vi.hoisted(() => ({
+    mockedUsedNavigate: vi.fn(),
+}));
 
-jest.mock('react-router', () => ({
-    ...jest.requireActual('react-router'),
+vi.mock('react-router', async (importOriginal) => ({
+    ...(await importOriginal<typeof import('react-router')>()),
     useNavigate: () => mockedUsedNavigate,
 }));
 
@@ -76,7 +79,7 @@ describe('NewSession', () => {
     });
 
     beforeEach(() => {
-        jest.resetAllMocks();
+        vi.resetAllMocks();
         reportedError = new ErrorState();
         createRequest = null;
         createResponse = null;
@@ -238,7 +241,7 @@ describe('NewSession', () => {
                 intervalHandler = handler as () => void;
                 return 1;
             }) as typeof window.setInterval;
-            window.clearInterval = jest.fn() as typeof window.clearInterval;
+            window.clearInterval = vi.fn() as typeof window.clearInterval;
         });
 
         it('activates session when approved on create', async () => {
@@ -263,7 +266,7 @@ describe('NewSession', () => {
             expect(context.required('h3').text()).toEqual('Session approved');
             expect(
                 context.required('a.btn').element<HTMLAnchorElement>().href,
-            ).toEqual('http://localhost/');
+            ).toEqual(relativeUri('/'));
         });
 
         it('does not redirect after activation if redirect url is /', async () => {
@@ -288,7 +291,7 @@ describe('NewSession', () => {
             expect(context.required('h3').text()).toEqual('Session approved');
             expect(
                 context.required('a.btn').element<HTMLAnchorElement>().href,
-            ).toEqual('http://localhost/');
+            ).toEqual(relativeUri('/'));
         });
 
         it('redirects after activation when redirect url present', async () => {

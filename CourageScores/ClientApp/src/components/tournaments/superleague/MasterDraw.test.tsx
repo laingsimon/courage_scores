@@ -7,6 +7,7 @@ import {
     IComponent,
     iocProps,
     noop,
+    relativeUri,
     renderApp,
     TestContext,
     user,
@@ -56,10 +57,12 @@ import {
 } from './MasterDraw.test.helpers.tsx';
 import { AccessOption } from '../../../interfaces/models/dtos/Identity/AccessOption.ts';
 
-const mockedUsedNavigate = jest.fn();
+const { mockedUsedNavigate } = vi.hoisted(() => ({
+    mockedUsedNavigate: vi.fn(),
+}));
 
-jest.mock('react-router', () => ({
-    ...jest.requireActual('react-router'),
+vi.mock('react-router', async (importOriginal) => ({
+    ...(await importOriginal<typeof import('react-router')>()),
     useNavigate: () => mockedUsedNavigate,
 }));
 
@@ -362,7 +365,9 @@ describe('MasterDraw', () => {
             expect(d.text()).toEqual(renderDate('2023-05-06'));
             // division.id instead of name because divisions aren't provided in the app props
             expect(d.element<HTMLAnchorElement>().href).toEqual(
-                `http://localhost/fixtures/${season.name}/?division=${division.id}&date=2025-05-06`,
+                relativeUri(
+                    `/fixtures/${season.name}/?division=${division.id}&date=2025-05-06`,
+                ),
             );
         });
 

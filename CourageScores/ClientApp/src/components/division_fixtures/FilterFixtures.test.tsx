@@ -3,6 +3,7 @@ import {
     brandingProps,
     cleanUp,
     iocProps,
+    relativeUri,
     renderApp,
     TestContext,
 } from '../../helpers/tests.tsx';
@@ -132,9 +133,7 @@ describe('FilterFixtures', () => {
 
             expect(
                 getFilterOptionLink('type-filter', 'League fixtures'),
-            ).toEqual(
-                'http://localhost/fixtures?division=DIVISION&type=league',
-            );
+            ).toEqual(relativeUri('/fixtures?division=DIVISION&type=league'));
         });
 
         it('changes url to exclude filter', async () => {
@@ -151,7 +150,7 @@ describe('FilterFixtures', () => {
             );
 
             expect(getFilterOptionLink('type-filter', 'All fixtures')).toEqual(
-                'http://localhost/fixtures?division=DIVISION',
+                relativeUri('/fixtures?division=DIVISION'),
             );
         });
     });
@@ -245,7 +244,7 @@ describe('FilterFixtures', () => {
             );
 
             expect(getFilterOptionLink('date-filter', 'Future dates')).toEqual(
-                'http://localhost/fixtures?division=DIVISION&date=future',
+                relativeUri('/fixtures?division=DIVISION&date=future'),
             );
         });
 
@@ -263,7 +262,7 @@ describe('FilterFixtures', () => {
             );
 
             expect(getFilterOptionLink('date-filter', 'All dates')).toEqual(
-                'http://localhost/fixtures?division=DIVISION',
+                relativeUri('/fixtures?division=DIVISION'),
             );
         });
     });
@@ -337,7 +336,7 @@ describe('FilterFixtures', () => {
             );
 
             expect(getFilterOptionLink('team-filter', 'TEAM')).toEqual(
-                'http://localhost/fixtures?division=DIVISION&team=team',
+                relativeUri('/fixtures?division=DIVISION&team=team'),
             );
         });
 
@@ -355,7 +354,7 @@ describe('FilterFixtures', () => {
             );
 
             expect(getFilterOptionLink('team-filter', 'All teams')).toEqual(
-                'http://localhost/fixtures?division=DIVISION',
+                relativeUri('/fixtures?division=DIVISION'),
             );
         });
     });
@@ -378,7 +377,7 @@ describe('FilterFixtures', () => {
                 .element<HTMLAnchorElement>();
 
             expect(button.href).toEqual(
-                'http://localhost/fixtures?division=DIVISION',
+                relativeUri('/fixtures?division=DIVISION'),
             );
         });
 

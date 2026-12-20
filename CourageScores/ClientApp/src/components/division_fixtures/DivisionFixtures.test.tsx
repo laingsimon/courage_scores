@@ -993,7 +993,7 @@ a message`;
                 await renderComponent(divisionData, bulkDeleteAccount);
                 Object.defineProperty(window, 'location', {
                     configurable: true,
-                    value: { reload: jest.fn() },
+                    value: { reload: vi.fn() },
                 });
                 context.prompts.respondToConfirm(dryRunPrompt, true);
                 bulkDeleteResponse = {

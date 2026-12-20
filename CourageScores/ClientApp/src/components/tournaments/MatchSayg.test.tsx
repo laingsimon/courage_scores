@@ -6,6 +6,7 @@ import {
     ErrorState,
     IComponent,
     iocProps,
+    relativeUri,
     renderApp,
     TestContext,
     user,
@@ -41,10 +42,12 @@ import { BuilderParam } from '../../helpers/builders/builders.ts';
 import { TournamentMatchDto } from '../../interfaces/models/dtos/Game/TournamentMatchDto.ts';
 import { AccessOption } from '../../interfaces/models/dtos/Identity/AccessOption.ts';
 
-const mockedUsedNavigate = jest.fn();
+const { mockedUsedNavigate } = vi.hoisted(() => ({
+    mockedUsedNavigate: vi.fn(),
+}));
 
-jest.mock('react-router', () => ({
-    ...jest.requireActual('react-router'),
+vi.mock('react-router', async (importOriginal) => ({
+    ...(await importOriginal<typeof import('react-router')>()),
     useNavigate: () => mockedUsedNavigate,
 }));
 
@@ -151,7 +154,7 @@ describe('MatchSayg', () => {
         apiResponse = null;
         saygDataLookup = {};
         deletedSayg = null;
-        jest.resetAllMocks();
+        vi.resetAllMocks();
     });
 
     async function renderComponent(
@@ -486,7 +489,7 @@ describe('MatchSayg', () => {
                 showViewSayg: true,
             });
 
-            const link = `http://localhost/live/match/?id=${saygId}`;
+            const link = relativeUri(`/live/match/?id=${saygId}`);
             const viewLink = context.required('a');
             expect(viewLink.text()).toEqual('📊 1 - 2');
             expect(viewLink.element<HTMLAnchorElement>().href).toEqual(link);

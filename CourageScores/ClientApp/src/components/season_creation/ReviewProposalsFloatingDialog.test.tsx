@@ -6,6 +6,7 @@ import {
     brandingProps,
     appProps,
     TestContext,
+    relativeUri,
 } from '../../helpers/tests.tsx';
 import {
     IReviewProposalsFloatingDialogProps,
@@ -250,7 +251,7 @@ describe('ReviewProposalsFloatingDialog', () => {
             const linkToTemplate = context.required('p a');
             expect(linkToTemplate.text()).toEqual('TEMPLATE');
             expect(linkToTemplate.element<HTMLAnchorElement>().href).toEqual(
-                'http://localhost/admin/templates/?select=' + templateId,
+                relativeUri('/admin/templates/?select=' + templateId),
             );
         });
     });

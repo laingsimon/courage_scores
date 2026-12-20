@@ -6,6 +6,7 @@ import {
     ErrorState,
     IComponent,
     iocProps,
+    relativeUri,
     renderApp,
     TestContext,
     user,
@@ -27,10 +28,12 @@ import { IDivisionApi } from '../../interfaces/apis/IDivisionApi.ts';
 import { ISeasonApi } from '../../interfaces/apis/ISeasonApi.ts';
 import { AccessOption } from '../../interfaces/models/dtos/Identity/AccessOption.ts';
 
-const mockedUsedNavigate = jest.fn();
+const { mockedUsedNavigate } = vi.hoisted(() => ({
+    mockedUsedNavigate: vi.fn(),
+}));
 
-jest.mock('react-router', () => ({
-    ...jest.requireActual('react-router'),
+vi.mock('react-router', async (importOriginal) => ({
+    ...(await importOriginal<typeof import('react-router')>()),
     useNavigate: () => mockedUsedNavigate,
 }));
 
@@ -75,7 +78,7 @@ describe('DivisionControls', () => {
     });
 
     beforeEach(() => {
-        jest.resetAllMocks();
+        vi.resetAllMocks();
         reportedError = new ErrorState();
         changedDivisionOrSeason = undefined;
         reloadDivisionsCalled = false;
@@ -551,7 +554,9 @@ describe('DivisionControls', () => {
                 reportedError.verifyNoError();
                 const option = getOption(group, 'Season 6');
                 expect(option.element<HTMLAnchorElement>().href).toEqual(
-                    `http://localhost/division/${encodeURI(division5.name)}/player:PLAYER_ID/${encodeURI(season6.name)}`,
+                    relativeUri(
+                        `/division/${encodeURI(division5.name)}/player:PLAYER_ID/${encodeURI(season6.name)}`,
+                    ),
                 );
             });
 
@@ -575,7 +580,9 @@ describe('DivisionControls', () => {
                 reportedError.verifyNoError();
                 const option = getOption(group, 'Season 6');
                 expect(option.element<HTMLAnchorElement>().href).toEqual(
-                    `http://localhost/fixtures/${encodeURI(season6.name)}/?division=Division+5`,
+                    relativeUri(
+                        `/fixtures/${encodeURI(season6.name)}/?division=Division+5`,
+                    ),
                 );
             });
 
@@ -600,7 +607,9 @@ describe('DivisionControls', () => {
                 reportedError.verifyNoError();
                 const option = getOption(group, 'Season 6');
                 expect(option.element<HTMLAnchorElement>().href).toEqual(
-                    `http://localhost/fixtures/${encodeURI(season6.name)}/?division=Division+5&notes=Knockout`,
+                    relativeUri(
+                        `/fixtures/${encodeURI(season6.name)}/?division=Division+5&notes=Knockout`,
+                    ),
                 );
             });
         });

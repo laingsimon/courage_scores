@@ -24,10 +24,12 @@ import { seasonBuilder } from '../../helpers/builders/seasons.ts';
 import { teamBuilder } from '../../helpers/builders/teams.ts';
 import { TeamDto } from '../../interfaces/models/dtos/Team/TeamDto';
 
-const mockedUsedNavigate = jest.fn();
+const { mockedUsedNavigate } = vi.hoisted(() => ({
+    mockedUsedNavigate: vi.fn(),
+}));
 
-jest.mock('react-router', () => ({
-    ...jest.requireActual('react-router'),
+vi.mock('react-router', async (importOriginal) => ({
+    ...(await importOriginal<typeof import('react-router')>()),
     useNavigate: () => mockedUsedNavigate,
 }));
 
@@ -67,7 +69,7 @@ describe('UserAdmin', () => {
         apiResponse = null;
         teams = null;
         deletedAccess = null;
-        jest.resetAllMocks();
+        vi.resetAllMocks();
     });
 
     async function renderComponent(

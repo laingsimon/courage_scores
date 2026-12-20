@@ -3,6 +3,7 @@ import {
     brandingProps,
     cleanUp,
     iocProps,
+    relativeUri,
     renderApp,
     TestContext,
 } from '../../helpers/tests.tsx';
@@ -78,7 +79,7 @@ describe('DataError', () => {
             const link = context.required('a');
             expect(link.text()).toEqual('View fixture');
             expect(link.element<HTMLAnchorElement>().href).toEqual(
-                `http://localhost/score/${gameId}`,
+                relativeUri(`/score/${gameId}`),
             );
         });
 
@@ -103,7 +104,7 @@ describe('DataError', () => {
             const link = context.required('a');
             expect(link.text()).toEqual('View tournament');
             expect(link.element<HTMLAnchorElement>().href).toEqual(
-                `http://localhost/tournament/${tournamentId}`,
+                relativeUri(`/tournament/${tournamentId}`),
             );
         });
 
@@ -128,7 +129,7 @@ describe('DataError', () => {
             const link = context.required('a');
             expect(link.text()).toEqual('View team');
             expect(link.element<HTMLAnchorElement>().href).toEqual(
-                `http://localhost/division/${divisionId}/team:${teamId}`,
+                relativeUri(`/division/${divisionId}/team:${teamId}`),
             );
         });
 
@@ -175,7 +176,9 @@ describe('DataError', () => {
             const link = context.required('a');
             expect(link.text()).toEqual('View player');
             expect(link.element<HTMLAnchorElement>().href).toEqual(
-                `http://localhost/division/${divisionId}/player:${playerId}@${teamId}`,
+                relativeUri(
+                    `/division/${divisionId}/player:${playerId}@${teamId}`,
+                ),
             );
         });
     });
