@@ -18,7 +18,6 @@ import { IPrintableSheetProps, PrintableSheet } from './PrintableSheet.tsx';
 import { renderDate } from '../../helpers/rendering.ts';
 import { createTemporaryId } from '../../helpers/projection.ts';
 import { TournamentGameDto } from '../../interfaces/models/dtos/Game/TournamentGameDto.ts';
-import { TeamPlayerDto } from '../../interfaces/models/dtos/Team/TeamPlayerDto.ts';
 import {
     ITournamentRoundBuilder,
     ITournamentSideBuilder,
@@ -34,18 +33,14 @@ import { IAppContainerProps } from '../common/AppContainer.tsx';
 import { tournamentContainerPropsBuilder } from './tournamentContainerPropsBuilder.ts';
 import { BuilderParam } from '../../helpers/builders/builders.ts';
 import { TournamentSideDto } from '../../interfaces/models/dtos/Game/TournamentSideDto.ts';
-
-interface ISideInfo {
-    sideAwinner?: boolean;
-    sideBwinner?: boolean;
-    sideAname?: string;
-    sideAmnemonic?: string;
-    sideBname?: string;
-    sideBmnemonic?: string;
-    scoreA?: string;
-    scoreB?: string;
-    saygLink?: string;
-}
+import {
+    createSide,
+    ISideInfo,
+    linkHref,
+    match,
+    side,
+    whoIsPlayingText,
+} from './printable-sheet-helpers.ts';
 
 describe('PrintableSheet', () => {
     let context: TestContext;
@@ -86,17 +81,6 @@ describe('PrintableSheet', () => {
         );
     }
 
-    function createSide(n: string, p?: TeamPlayerDto) {
-        return (builder) => {
-            const side = builder.name(n);
-            return p ? side.withPlayer(p) : side;
-        };
-    }
-
-    function side(name: string, player: TeamPlayerDto) {
-        return createSide(name, player)(sideBuilder()).build();
-    }
-
     function getAccolades<T>(
         name: string,
         selector?: (e: IComponent) => T,
@@ -129,7 +113,7 @@ describe('PrintableSheet', () => {
                         function set(
                             selector: string,
                             name: string,
-                            g?: (element: IComponent) => any,
+                            g?: (element: IComponent) => boolean,
                         ) {
                             const e = match.optional(selector);
                             if (e) {
@@ -171,18 +155,6 @@ describe('PrintableSheet', () => {
         });
     }
 
-    function whoIsPlayingText(li: IComponent): string {
-        return li.hasClass('text-decoration-line-through')
-            ? '-' + li.text() + '-'
-            : li.text();
-    }
-
-    function linkHref(container: IComponent): string | null {
-        return (
-            container.optional('a')?.element<HTMLAnchorElement>().href ?? null
-        );
-    }
-
     function getWinner(): { name: string; link?: string } {
         const element = context.required('[datatype="winner"]');
 
@@ -210,25 +182,6 @@ describe('PrintableSheet', () => {
         await dialog()
             .required('div.btn-group:nth-child(4) .dropdown-menu')
             .select(score);
-    }
-
-    function match(
-        sideA: string,
-        scoreA: string,
-        sideB: string,
-        scoreB: string,
-        winner?: string,
-        saygLink?: string,
-    ): ISideInfo {
-        return {
-            sideAname: sideA,
-            sideBname: sideB,
-            sideAwinner: winner === 'a' || undefined,
-            sideBwinner: winner === 'b' || undefined,
-            scoreA: scoreA,
-            scoreB: scoreB,
-            saygLink,
-        };
     }
 
     async function render(
