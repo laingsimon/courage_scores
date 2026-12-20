@@ -21,10 +21,12 @@ import { ActivateSessionRequestDto } from '../../interfaces/models/dtos/Identity
 import { IAppContainerProps } from '../common/AppContainer.tsx';
 import { UserDto } from '../../interfaces/models/dtos/Identity/UserDto';
 
-const mockedUsedNavigate = jest.fn();
+const { mockedUsedNavigate } = vi.hoisted(() => ({
+    mockedUsedNavigate: vi.fn(),
+}));
 
-jest.mock('react-router', () => ({
-    ...jest.requireActual('react-router'),
+vi.mock('react-router', async (importOriginal) => ({
+    ...(await importOriginal<typeof import('react-router')>()),
     useNavigate: () => mockedUsedNavigate,
 }));
 
@@ -77,7 +79,7 @@ describe('NewSession', () => {
     });
 
     beforeEach(() => {
-        jest.resetAllMocks();
+        vi.resetAllMocks();
         reportedError = new ErrorState();
         createRequest = null;
         createResponse = null;
@@ -239,7 +241,7 @@ describe('NewSession', () => {
                 intervalHandler = handler as () => void;
                 return 1;
             }) as typeof window.setInterval;
-            window.clearInterval = jest.fn() as typeof window.clearInterval;
+            window.clearInterval = vi.fn() as typeof window.clearInterval;
         });
 
         it('activates session when approved on create', async () => {

@@ -24,8 +24,8 @@ jobs:
 
       - uses: dorny/test-reporter@v3
         with:
-           artifact: JestTestResults
-           name: Jest Tests
+           artifact: VitestTestResults
+           name: Vitest Tests
            path: '*.xml'
-           reporter: jest-junit
+           reporter: java-junit
            fail-on-error: false

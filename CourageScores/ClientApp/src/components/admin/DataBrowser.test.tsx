@@ -23,10 +23,12 @@ import { IDataApi } from '../../interfaces/apis/IDataApi.ts';
 import { AdminContainer } from './AdminContainer.tsx';
 import { TableDto } from '../../interfaces/models/dtos/Data/TableDto.ts';
 
-const mockedUsedNavigate = jest.fn();
+const { mockedUsedNavigate } = vi.hoisted(() => ({
+    mockedUsedNavigate: vi.fn(),
+}));
 
-jest.mock('react-router', () => ({
-    ...jest.requireActual('react-router'),
+vi.mock('react-router', async (importOriginal) => ({
+    ...(await importOriginal<typeof import('react-router')>()),
     useNavigate: () => mockedUsedNavigate,
 }));
 

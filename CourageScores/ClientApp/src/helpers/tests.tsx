@@ -467,7 +467,7 @@ export function user(
 }
 
 export function relativeUri(relative: string, secure?: boolean): string {
-    return `http${secure ? 's' : ''}://localhost${relative}`;
+    return `http${secure ? 's' : ''}://localhost:3000${relative}`;
 }
 
 export function wrapComponent(element: Element, user: UserEvent): IComponent {

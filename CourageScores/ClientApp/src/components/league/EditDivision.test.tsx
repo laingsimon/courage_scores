@@ -17,10 +17,12 @@ import { IClientActionResultDto } from '../common/IClientActionResultDto.ts';
 import { DivisionDataDto } from '../../interfaces/models/dtos/Division/DivisionDataDto.ts';
 import { IDivisionApi } from '../../interfaces/apis/IDivisionApi.ts';
 
-const mockedUsedNavigate = jest.fn();
+const { mockedUsedNavigate } = vi.hoisted(() => ({
+    mockedUsedNavigate: vi.fn(),
+}));
 
-jest.mock('react-router', () => ({
-    ...jest.requireActual('react-router'),
+vi.mock('react-router', async (importOriginal) => ({
+    ...(await importOriginal<typeof import('react-router')>()),
     useNavigate: () => mockedUsedNavigate,
 }));
 

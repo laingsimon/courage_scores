@@ -7,7 +7,6 @@
     "@types/websocket": "^1.0.10",
     "@vitejs/plugin-react": "^6.3.1",
     "bootstrap": "^5.3.9",
-    "jest-junit": "^17.0.0",
     "qrcode.react": "^4.2.0",
     "react-cookie": "^8.1.2",
     "react-markdown": "^10.1.0",
@@ -16,23 +15,20 @@
     "vite": "^8.4.4"
   },
   "devDependencies": {
-    "@jest/globals": "^30.5.2",
-    "@swc/core": "^1.16.31",
-    "@swc/jest": "^0.2.39",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.15",
-    "@types/jest": "^30.0.0",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-basic-ssl": "^2.3.0",
-    "jest": "^30.5.2",
-    "jest-environment-jsdom": "^30.5.2",
+    "@vitest/coverage-v8": "^5.1.2",
+    "jsdom": "^31.3.0",
     "oxfmt": "^0.83.0",
     "oxlint": "^1.98.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "typescript": "^7.1.2",
-    "vite-plugin-circular-dependency": "^0.6.0"
+    "vite-plugin-circular-dependency": "^0.6.0",
+    "vitest": "^5.1.2"
   },
   "overrides": {
     "autoprefixer": "10.4.5"
@@ -49,9 +45,9 @@
     "compile-ts": "tsc",
     "build": "tsc && vite build --emptyOutDir",
     "preview": "vite preview",
-    "test": "env TZ=Europe/London node node_modules/jest/bin/jest.js",
-    "test-experimental": "env TZ=Europe/London node --no-warnings --experimental-vm-modules node_modules/jest/bin/jest.js",
-    "compile-and-test": "tsc && env TZ=Europe/London node node_modules/jest/bin/jest.js"
+    "test": "env TZ=Europe/London vitest run",
+    "test:watch": "env TZ=Europe/London vitest",
+    "compile-and-test": "tsc && env TZ=Europe/London vitest run"
   },
   "browserslist": {
     "production": [
@@ -66,7 +62,6 @@
     ]
   },
   "allowScripts": {
-    "@swc/core@1.16.30": true,
     "@parcel/watcher@2.6.0": true,
     "unrs-resolver@1.12.2": true
   }

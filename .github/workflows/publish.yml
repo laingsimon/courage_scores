@@ -83,10 +83,10 @@ jobs:
           path: ./CourageScores/myapp
           if-no-files-found: error
 
-      - name: Publish jest test results
+      - name: Publish Vitest test results
         uses: actions/upload-artifact@v7
         if: success() || failure()
         with:
-          name: JestTestResults
+          name: VitestTestResults
           path: './CourageScores/ClientApp/junit.xml'
           if-no-files-found: ignore

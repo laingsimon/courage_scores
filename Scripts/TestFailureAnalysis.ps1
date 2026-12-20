@@ -72,12 +72,12 @@ function Get-Logs($Url)
 
     if (!($TypescriptBuildFailures -like "*error*npm run build*"))
     {
-        $JestResults = Get-ChildItem -Path $ExtractPath -Filter "*publish*with-dotnet.txt" | Get-JestFailures
+        $VitestResults = Get-ChildItem -Path $ExtractPath -Filter "*publish*with-dotnet.txt" | Get-VitestMessages
     }
 
-    $BehaviouralJestResults = Get-ChildItem -Path $ExtractPath -Filter "*ui_tests*with-playwright.txt" | Get-PlaywrightMessages
+    $PlaywrightResults = Get-ChildItem -Path $ExtractPath -Filter "*ui_tests*with-playwright.txt" | Get-PlaywrightMessages
 
-    return $DotNetResults,$OxfmtFormattingFailures,$TypescriptBuildFailures,$JestResults,$BehaviouralJestResults
+    return $DotNetResults,$OxfmtFormattingFailures,$TypescriptBuildFailures,$VitestResults,$PlaywrightResults
 }
 
 function Get-LinesBetween($Path, $Start, $End, [switch] $InclusiveStart, [switch] $InclusiveEnd)
@@ -175,37 +175,30 @@ function Get-OxfmtFormattingFailures([Parameter(ValueFromPipeline)] $Path)
     }
 }
 
-function Get-JestFailures([Parameter(ValueFromPipeline)] $Path)
+function Get-VitestMessages([Parameter(ValueFromPipeline)] $Path)
 {
     process {
-        $TestLines = Get-LinesBetween -Path $Path -InclusiveStart -InclusiveEnd -Start "*Summary of all failing tests*" -End "*Ran all test suites." `
+        $TestLines = Get-LinesBetween -Path $Path -InclusiveStart -InclusiveEnd -Start "*vitest run*" -End "*JUNIT report written*" `
             | Remove-Timestamp `
-            | Where-Object { $_.Trim() -ne "" } `
-            | Select-String -NotMatch -Pattern "Snapshots:"
-
-        if ($TestLines.Count -eq 0)
-        {
-            $TestLines = Get-LinesBetween -Path $Path -InclusiveStart -InclusiveEnd -Start "*Test Suites:*" -End "*Ran all test suites." `
-                | Remove-Timestamp `
-                | Where-Object { $_.Trim() -ne "" } `
-                | Select-String -NotMatch -Pattern "Snapshots:"
-        }
+            | ForEach-Object { [System.Text.RegularExpressions.Regex]::Replace($_, "\x1B\[[0-?]*[ -/]*[@-~]", "") } `
+            | Where-Object { $_ -match '^\s*(FAIL\s+src/|Test Files\s+|Tests\s+|[A-Za-z]*Error:|Expected:|Received:|❯\s+src/)' } `
+            | ForEach-Object { $_.Trim() }
 
         if ($TestLines.Count -eq 0)
         {
             return
         }
 
-        $ReactJobId = Get-JobId -GitHubToken $GitHubToken -Repo $Repo -RunId $GitHubRunId -Attempt $GitHubRunAttempt -Name "publish / with-dotnet"
+        $VitestJobId = Get-JobId -GitHubToken $GitHubToken -Repo $Repo -RunId $GitHubRunId -Attempt $GitHubRunAttempt -Name "publish / with-dotnet"
 
-        Write-Output "<details><summary><strong>React tests:</strong></summary>
+        Write-Output "<details><summary><strong>React tests (Vitest):</strong></summary>
 <p>
 
 $($CodeBlock)
 $($TestLines -join "`n")
 $($CodeBlock)
 
-[React Logs](https://github.com/$($Repo)/actions/runs/$($GitHubRunId)/job/$($ReactJobId)?pr=$($PullRequestNumber))
+[Vitest Logs](https://github.com/$($Repo)/actions/runs/$($GitHubRunId)/job/$($VitestJobId)?pr=$($PullRequestNumber))
 
 </p>
 </details>
