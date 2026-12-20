@@ -145,26 +145,23 @@ describe('LiveSayg', () => {
     function getLiveScores(
         tournament: TournamentGameDto,
     ): IComponent | undefined {
-        return context.optional(
-            `div[datatype="live-scores"][data-tournamentid="${tournament.id}"]`,
-        );
+        const selector = `div[datatype="live-scores"][data-tournamentid="${tournament.id}"]`;
+        return context.optional(selector);
     }
 
     function expectHomeLiveScore(tournament: TournamentGameDto, score: number) {
         const liveScores = getLiveScores(tournament);
         expect(liveScores).toBeTruthy();
-        const homeScore = liveScores!.required(
-            'div[datatype="scores"] span:nth-child(1)',
-        );
+        const selector = 'div[datatype="scores"] span:nth-child(1)';
+        const homeScore = liveScores!.required(selector);
         expect(homeScore.text()).toContain(score.toString());
     }
 
     function expectAwayLiveScore(tournament: TournamentGameDto, score: number) {
         const liveScores = getLiveScores(tournament);
         expect(liveScores).toBeTruthy();
-        const awayScore = liveScores!.required(
-            'div[datatype="scores"] span:nth-child(2)',
-        );
+        const selector = 'div[datatype="scores"] span:nth-child(2)';
+        const awayScore = liveScores!.required(selector);
         expect(awayScore.text()).toContain(score.toString());
     }
 
@@ -545,9 +542,8 @@ describe('LiveSayg', () => {
                 '/live/superleague/',
             );
 
-            expect(context.html()).toContain(
-                'Could not find any superleague divisions',
-            );
+            const message = 'Could not find any superleague divisions';
+            expect(context.html()).toContain(message);
         });
 
         it('renders note if no superleague tournaments found today', async () => {
@@ -562,9 +558,8 @@ describe('LiveSayg', () => {
                 '/live/superleague',
             );
 
-            expect(context.html()).toContain(
-                `Could not find any superleague tournaments on ${renderDate(today.toString())}`,
-            );
+            const message = `Could not find any superleague tournaments on ${renderDate(today.toString())}`;
+            expect(context.html()).toContain(message);
         });
 
         it('redirects to superleague tournaments today', async () => {
@@ -597,9 +592,8 @@ describe('LiveSayg', () => {
                 '/live/superleague/?date=2025-01-01',
             );
 
-            expect(context.html()).toContain(
-                `Could not find any superleague tournaments on ${renderDate('2025-01-01')}`,
-            );
+            const message = `Could not find any superleague tournaments on ${renderDate('2025-01-01')}`;
+            expect(context.html()).toContain(message);
         });
 
         it('redirects to superleague tournaments on given date', async () => {
@@ -630,7 +624,6 @@ describe('LiveSayg', () => {
                 .type('BOARD 1')
                 .addTo(tournamentData)
                 .build();
-
             await render(tournament);
 
             await context.button('Full screen').click();
@@ -669,13 +662,9 @@ describe('LiveSayg', () => {
                 .type('BOARD 2')
                 .addTo(tournamentData)
                 .build();
-
             await render(tournament1, tournament2);
 
-            const secondTournamentRemoveButton = context.all(
-                'button.btn-secondary',
-            );
-            await secondTournamentRemoveButton[1].click();
+            await context.all('button.btn-secondary')[1].click();
 
             expectNavigateTo('/live/superleague/?id=' + tournament1.id);
         });
