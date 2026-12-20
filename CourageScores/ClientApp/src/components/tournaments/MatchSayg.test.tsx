@@ -6,6 +6,7 @@ import {
     ErrorState,
     IComponent,
     iocProps,
+    relativeUri,
     renderApp,
     TestContext,
     user,
@@ -486,7 +487,7 @@ describe('MatchSayg', () => {
                 showViewSayg: true,
             });
 
-            const link = `http://localhost/live/match/?id=${saygId}`;
+            const link = relativeUri(`/live/match/?id=${saygId}`);
             const viewLink = context.required('a');
             expect(viewLink.text()).toEqual('📊 1 - 2');
             expect(viewLink.element<HTMLAnchorElement>().href).toEqual(link);

@@ -6,6 +6,7 @@ import {
     ErrorState,
     IComponent,
     iocProps,
+    relativeUri,
     renderApp,
     TestContext,
     user,
@@ -497,7 +498,7 @@ describe('DivisionReports', () => {
                 .required('a')
                 .element<HTMLAnchorElement>();
             expect(link.href).toEqual(
-                `http://localhost/tournament/${tournamentId}`,
+                relativeUri(`/tournament/${tournamentId}`),
             );
             expect(link.text).toEqual('TEXT');
         });
@@ -540,7 +541,7 @@ describe('DivisionReports', () => {
                 .required('a')
                 .element<HTMLAnchorElement>();
             expect(link.href).toEqual(
-                `http://localhost/division/DIVISION/player:PLAYER@TEAM/A%20season`,
+                relativeUri(`/division/DIVISION/player:PLAYER@TEAM/A%20season`),
             );
             expect(link.text).toEqual('TEXT');
         });
@@ -582,7 +583,7 @@ describe('DivisionReports', () => {
                 .required('a')
                 .element<HTMLAnchorElement>();
             expect(link.href).toEqual(
-                `http://localhost/division/DIVISION/team:TEAM/A%20season`,
+                relativeUri(`/division/DIVISION/team:TEAM/A%20season`),
             );
             expect(link.text).toEqual('TEXT');
         });
@@ -625,7 +626,9 @@ describe('DivisionReports', () => {
                 .required('a')
                 .element<HTMLAnchorElement>();
             expect(link.href).toEqual(
-                `http://localhost/division/DIVISION_ID/player:PLAYER_ID@TEAM_ID/A%20season`,
+                relativeUri(
+                    `/division/DIVISION_ID/player:PLAYER_ID@TEAM_ID/A%20season`,
+                ),
             );
             expect(link.text).toEqual('TEXT');
         });
@@ -667,7 +670,7 @@ describe('DivisionReports', () => {
                 .required('a')
                 .element<HTMLAnchorElement>();
             expect(link.href).toEqual(
-                `http://localhost/division/DIVISION_ID/team:TEAM_ID/A%20season`,
+                relativeUri(`/division/DIVISION_ID/team:TEAM_ID/A%20season`),
             );
             expect(link.text).toEqual('TEXT');
         });

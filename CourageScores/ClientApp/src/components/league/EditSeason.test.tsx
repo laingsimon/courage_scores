@@ -6,6 +6,7 @@ import {
     ErrorState,
     iocProps,
     noop,
+    relativeUri,
     renderApp,
     TestContext,
 } from '../../helpers/tests.tsx';
@@ -428,6 +429,6 @@ Alter the date to ${renderDate(latestFixtureDate)} so they are included`);
 
         await context.button('Delete season').click();
 
-        expect(mockedUsedNavigate).toHaveBeenCalledWith('https://localhost');
+        expect(mockedUsedNavigate).toHaveBeenCalledWith(relativeUri('', true));
     });
 });

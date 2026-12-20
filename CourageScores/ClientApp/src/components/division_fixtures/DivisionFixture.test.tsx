@@ -6,6 +6,7 @@ import {
     ErrorState,
     IComponent,
     iocProps,
+    relativeUri,
     renderApp,
     TestContext,
     user,
@@ -161,7 +162,7 @@ describe('DivisionFixture', () => {
         awayScore: string = '',
     ) {
         assertCellText(home, away, homeScore, awayScore);
-        const linkToFixture = `http://localhost/score/${id}`;
+        const linkToFixture = relativeUri(`/score/${id}`);
         assertFixtureLinks(linkToFixture, linkToFixture);
     }
 
@@ -265,7 +266,9 @@ describe('DivisionFixture', () => {
                 [team],
             );
 
-            const link = `http://localhost/division/${division.name}/team:${bye.homeTeam.name}/${season.name}`;
+            const link = relativeUri(
+                `/division/${division.name}/team:${bye.homeTeam.name}/${season.name}`,
+            );
             assertCellText('HOME', 'Bye');
             assertFixtureLinks(link);
         });
@@ -452,7 +455,7 @@ describe('DivisionFixture', () => {
             );
 
             assertCellText('HOME', 'AWAYAWAY', '', '', true);
-            assertFixtureLinks(`http://localhost/score/${fixture.id}`);
+            assertFixtureLinks(relativeUri(`/score/${fixture.id}`));
         });
 
         it('renders postponed fixture', async () => {
@@ -468,7 +471,7 @@ describe('DivisionFixture', () => {
             );
 
             assertCellText('HOME', 'AWAYAWAY', 'P', 'P', true);
-            assertFixtureLinks(`http://localhost/score/${fixture.id}`);
+            assertFixtureLinks(relativeUri(`/score/${fixture.id}`));
         });
 
         it('renders qualifier fixture', async () => {
@@ -484,7 +487,7 @@ describe('DivisionFixture', () => {
             );
 
             assertCellText('HOME', 'AWAYAWAY', '', '', true);
-            assertFixtureLinks(`http://localhost/score/${fixture.id}`);
+            assertFixtureLinks(relativeUri(`/score/${fixture.id}`));
         });
 
         it('renders bye', async () => {
@@ -503,7 +506,9 @@ describe('DivisionFixture', () => {
             );
 
             assertCellText('HOME', 'AWAY', '', '');
-            const link = `http://localhost/division/${division.name}/team:${bye.homeTeam.name}/${season.name}`;
+            const link = relativeUri(
+                `/division/${division.name}/team:${bye.homeTeam.name}/${season.name}`,
+            );
             assertFixtureLinks(link);
         });
 
@@ -671,7 +676,7 @@ describe('DivisionFixture', () => {
             const text = '🚫HOME - SAME ADDRESS vs AWAY using this venue';
             expect(getAwayCell().optional('.dropdown-menu')).toBeFalsy();
             expect(getAwayCell().text()).toContain(text);
-            const link = `http://localhost/score/${otherFixtureId}`;
+            const link = relativeUri(`/score/${otherFixtureId}`);
             const linkToOtherFixture = getAwayCell()
                 .required('a')
                 .element<HTMLAnchorElement>();

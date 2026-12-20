@@ -6,6 +6,7 @@ import {
     ErrorState,
     IComponent,
     iocProps,
+    relativeUri,
     renderApp,
     TestContext,
     user,
@@ -882,7 +883,7 @@ describe('PrintableSheetMatch', () => {
                 appProps({}, reportedError),
             );
 
-            const expected = `http://localhost/live/match/?id=${saygData.id}`;
+            const expected = relativeUri(`/live/match/?id=${saygData.id}`);
             const link = context.button('📊 1 - 2');
             expect(link.element<HTMLAnchorElement>().href).toEqual(expected);
         });

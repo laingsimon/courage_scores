@@ -4,6 +4,7 @@ import {
     cleanUp,
     ErrorState,
     iocProps,
+    relativeUri,
     renderApp,
     TestContext,
 } from '../../helpers/tests.tsx';
@@ -99,7 +100,9 @@ describe('PlayerOverview', () => {
             expect(
                 heading.required('a').element<HTMLAnchorElement>().href,
             ).toEqual(
-                `http://localhost/division/${division.name}/team:${team.name}/${season.name}`,
+                relativeUri(
+                    `/division/${division.name}/team:${team.name}/${season.name}`,
+                ),
             );
         });
 
@@ -223,11 +226,13 @@ describe('PlayerOverview', () => {
             ]);
             expect(
                 cells[0].required('a').element<HTMLAnchorElement>().href,
-            ).toEqual(`http://localhost/score/${fixtureId}`);
+            ).toEqual(relativeUri(`/score/${fixtureId}`));
             expect(
                 cells[1].required('a').element<HTMLAnchorElement>().href,
             ).toEqual(
-                `http://localhost/division/${division.name}/team:HOME/${season.name}`,
+                relativeUri(
+                    `/division/${division.name}/team:HOME/${season.name}`,
+                ),
             );
             expect(cells[5].optional('a')).toBeFalsy();
         });
@@ -289,11 +294,13 @@ describe('PlayerOverview', () => {
             ]);
             expect(
                 cells[0].required('a').element<HTMLAnchorElement>().href,
-            ).toEqual(`http://localhost/score/${fixtureId}`);
+            ).toEqual(relativeUri(`/score/${fixtureId}`));
             expect(
                 cells[1].required('a').element<HTMLAnchorElement>().href,
             ).toEqual(
-                `http://localhost/division/${division.name}/team:HOME/${season.name}`,
+                relativeUri(
+                    `/division/${division.name}/team:HOME/${season.name}`,
+                ),
             );
             expect(cells[5].optional('a')).toBeFalsy();
         });
@@ -357,12 +364,14 @@ describe('PlayerOverview', () => {
             ]);
             expect(
                 cells[0].required('a').element<HTMLAnchorElement>().href,
-            ).toEqual(`http://localhost/score/${fixtureId}`);
+            ).toEqual(relativeUri(`/score/${fixtureId}`));
             expect(cells[1].optional('a')).toBeFalsy();
             expect(
                 cells[5].required('a').element<HTMLAnchorElement>().href,
             ).toEqual(
-                `http://localhost/division/${division.name}/team:AWAY/${season.name}`,
+                relativeUri(
+                    `/division/${division.name}/team:AWAY/${season.name}`,
+                ),
             );
         });
 
@@ -425,12 +434,14 @@ describe('PlayerOverview', () => {
             ]);
             expect(
                 cells[0].required('a').element<HTMLAnchorElement>().href,
-            ).toEqual(`http://localhost/score/${fixtureId}`);
+            ).toEqual(relativeUri(`/score/${fixtureId}`));
             expect(cells[1].optional('a')).toBeFalsy();
             expect(
                 cells[5].required('a').element<HTMLAnchorElement>().href,
             ).toEqual(
-                `http://localhost/division/${division.name}/team:AWAY/${season.name}`,
+                relativeUri(
+                    `/division/${division.name}/team:AWAY/${season.name}`,
+                ),
             );
         });
 
@@ -477,7 +488,7 @@ describe('PlayerOverview', () => {
             ]);
             expect(
                 cells[0].required('a').element<HTMLAnchorElement>().href,
-            ).toEqual(`http://localhost/tournament/${tournamentId}`);
+            ).toEqual(relativeUri(`/tournament/${tournamentId}`));
         });
 
         it('tournament fixture with winner', async () => {
@@ -529,7 +540,7 @@ describe('PlayerOverview', () => {
             ]);
             expect(
                 cells[0].required('a').element<HTMLAnchorElement>().href,
-            ).toEqual(`http://localhost/tournament/${tournamentId}`);
+            ).toEqual(relativeUri(`/tournament/${tournamentId}`));
         });
 
         it('excludes proposed tournament fixtures', async () => {

@@ -7,6 +7,7 @@ import {
     IComponent,
     iocProps,
     noop,
+    relativeUri,
     renderApp,
     TestContext,
     user,
@@ -362,7 +363,9 @@ describe('MasterDraw', () => {
             expect(d.text()).toEqual(renderDate('2023-05-06'));
             // division.id instead of name because divisions aren't provided in the app props
             expect(d.element<HTMLAnchorElement>().href).toEqual(
-                `http://localhost/fixtures/${season.name}/?division=${division.id}&date=2025-05-06`,
+                relativeUri(
+                    `/fixtures/${season.name}/?division=${division.id}&date=2025-05-06`,
+                ),
             );
         });
 

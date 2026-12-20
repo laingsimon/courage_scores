@@ -466,6 +466,10 @@ export function user(
     };
 }
 
+export function relativeUri(relative: string, secure?: boolean): string {
+    return `http${secure ? 's' : ''}://localhost${relative}`;
+}
+
 export function wrapComponent(element: Element, user: UserEvent): IComponent {
     return {
         all(selector: string): IComponent[] {

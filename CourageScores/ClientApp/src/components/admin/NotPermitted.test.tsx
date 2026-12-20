@@ -3,6 +3,7 @@ import {
     brandingProps,
     cleanUp,
     iocProps,
+    relativeUri,
     renderApp,
     TestContext,
     user,
@@ -35,7 +36,7 @@ describe('NotPermitted', () => {
             const loginLink = context.required('a.btn');
             expect(loginLink.text()).toEqual('Login');
             expect(loginLink.element<HTMLAnchorElement>().href).toEqual(
-                'https://localhost:7247/api/Account/Login/?redirectUrl=http://localhost/admin/not_permitted',
+                `https://localhost:7247/api/Account/Login/?redirectUrl=${relativeUri('/admin/not_permitted')}`,
             );
         });
     });
@@ -51,7 +52,7 @@ describe('NotPermitted', () => {
             const loginLink = context.required('a.btn');
             expect(loginLink.text()).toEqual('Home');
             expect(loginLink.element<HTMLAnchorElement>().href).toEqual(
-                'http://localhost/',
+                relativeUri('/'),
             );
         });
     });

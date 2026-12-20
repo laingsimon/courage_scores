@@ -5,6 +5,7 @@ import {
     ErrorState,
     IComponent,
     iocProps,
+    relativeUri,
     renderApp,
     TestContext,
     user,
@@ -17,7 +18,6 @@ import { IPrintableSheetProps, PrintableSheet } from './PrintableSheet.tsx';
 import { renderDate } from '../../helpers/rendering.ts';
 import { createTemporaryId } from '../../helpers/projection.ts';
 import { TournamentGameDto } from '../../interfaces/models/dtos/Game/TournamentGameDto.ts';
-import { TeamPlayerDto } from '../../interfaces/models/dtos/Team/TeamPlayerDto.ts';
 import {
     ITournamentRoundBuilder,
     ITournamentSideBuilder,
@@ -33,18 +33,14 @@ import { IAppContainerProps } from '../common/AppContainer.tsx';
 import { tournamentContainerPropsBuilder } from './tournamentContainerPropsBuilder.ts';
 import { BuilderParam } from '../../helpers/builders/builders.ts';
 import { TournamentSideDto } from '../../interfaces/models/dtos/Game/TournamentSideDto.ts';
-
-interface ISideInfo {
-    sideAwinner?: boolean;
-    sideBwinner?: boolean;
-    sideAname?: string;
-    sideAmnemonic?: string;
-    sideBname?: string;
-    sideBmnemonic?: string;
-    scoreA?: string;
-    scoreB?: string;
-    saygLink?: string;
-}
+import {
+    createSide,
+    ISideInfo,
+    linkHref,
+    match,
+    side,
+    whoIsPlayingText,
+} from './printable-sheet-helpers.ts';
 
 describe('PrintableSheet', () => {
     let context: TestContext;
@@ -85,17 +81,6 @@ describe('PrintableSheet', () => {
         );
     }
 
-    function createSide(n: string, p?: TeamPlayerDto) {
-        return (builder) => {
-            const side = builder.name(n);
-            return p ? side.withPlayer(p) : side;
-        };
-    }
-
-    function side(name: string, player: TeamPlayerDto) {
-        return createSide(name, player)(sideBuilder()).build();
-    }
-
     function getAccolades<T>(
         name: string,
         selector?: (e: IComponent) => T,
@@ -128,7 +113,7 @@ describe('PrintableSheet', () => {
                         function set(
                             selector: string,
                             name: string,
-                            g?: (element: IComponent) => any,
+                            g?: (element: IComponent) => boolean,
                         ) {
                             const e = match.optional(selector);
                             if (e) {
@@ -170,18 +155,6 @@ describe('PrintableSheet', () => {
         });
     }
 
-    function whoIsPlayingText(li: IComponent): string {
-        return li.hasClass('text-decoration-line-through')
-            ? '-' + li.text() + '-'
-            : li.text();
-    }
-
-    function linkHref(container: IComponent): string | null {
-        return (
-            container.optional('a')?.element<HTMLAnchorElement>().href ?? null
-        );
-    }
-
     function getWinner(): { name: string; link?: string } {
         const element = context.required('[datatype="winner"]');
 
@@ -209,25 +182,6 @@ describe('PrintableSheet', () => {
         await dialog()
             .required('div.btn-group:nth-child(4) .dropdown-menu')
             .select(score);
-    }
-
-    function match(
-        sideA: string,
-        scoreA: string,
-        sideB: string,
-        scoreB: string,
-        winner?: string,
-        saygLink?: string,
-    ): ISideInfo {
-        return {
-            sideAname: sideA,
-            sideBname: sideB,
-            sideAwinner: winner === 'a' || undefined,
-            sideBwinner: winner === 'b' || undefined,
-            scoreA: scoreA,
-            scoreB: scoreB,
-            saygLink,
-        };
     }
 
     async function render(
@@ -339,7 +293,7 @@ describe('PrintableSheet', () => {
 
             await render(props.withTournament(oneRound2Sides));
 
-            const liveUrl = 'http://localhost/live/match/?id=' + saygId;
+            const liveUrl = relativeUri('/live/match/?id=' + saygId);
             const m = match('A', '1', 'B', '2', 'b', liveUrl);
             expect(getRounds()[0].matches).toEqual([m]);
         });
@@ -498,7 +452,9 @@ describe('PrintableSheet', () => {
                 divisions: [division],
             });
 
-            const link = `http://localhost/division/${division.name}/player:${encodeURI(player2.name)}@TEAM/${season.name}`;
+            const link = relativeUri(
+                `/division/${division.name}/player:${encodeURI(player2.name)}@TEAM/${season.name}`,
+            );
             expect(getWinner().name).toEqual('B');
             expect(getWinner().link).toEqual(link);
         });
@@ -509,7 +465,9 @@ describe('PrintableSheet', () => {
                 divisions: [division],
             });
 
-            const link = `http://localhost/division/${division.name}/player:${encodeURI(player2.name)}@TEAM/${season.name}`;
+            const link = relativeUri(
+                `/division/${division.name}/player:${encodeURI(player2.name)}@TEAM/${season.name}`,
+            );
             expect(getWinner().name).toEqual('B');
             expect(getWinner().link).toEqual(link);
         });
@@ -520,7 +478,9 @@ describe('PrintableSheet', () => {
                 divisions: [division],
             });
 
-            const link = `http://localhost/division/${division.name}/player:${encodeURI('PLAYER 1')}@TEAM/${season.name}`;
+            const link = relativeUri(
+                `/division/${division.name}/player:${encodeURI('PLAYER 1')}@TEAM/${season.name}`,
+            );
             expect(getWhoIsPlaying()).toEqual(['1 - A', '2 - B']);
             expect(getWhoIsPlaying(linkHref)).toEqual([link, null]);
         });
@@ -553,8 +513,12 @@ describe('PrintableSheet', () => {
             const whosPlaying = getWhoIsPlaying(whoIsPlayingText);
             expect(whosPlaying).toEqual(['1 - A', '2 - B']);
             expect(getWhoIsPlaying(linkHref)).toEqual([
-                `http://localhost/division/${division.name}/team:TEAM/${season.name}`,
-                `http://localhost/division/${division.name}/team:${anotherTeam.id}/${season.name}`,
+                relativeUri(
+                    `/division/${division.name}/team:TEAM/${season.name}`,
+                ),
+                relativeUri(
+                    `/division/${division.name}/team:${anotherTeam.id}/${season.name}`,
+                ),
             ]);
         });
 
@@ -616,7 +580,9 @@ describe('PrintableSheet', () => {
             });
 
             const names = getAccolades('180s');
-            const link = `http://localhost/division/${division.name}/player:${encodeURI(player1.name)}@TEAM/${season.name}`;
+            const link = relativeUri(
+                `/division/${division.name}/player:${encodeURI(player1.name)}@TEAM/${season.name}`,
+            );
             expect(names).toEqual(['PLAYER 1 x 3', 'PLAYER 2 x 1']);
             expect(getAccolades('180s', linkHref)).toEqual([link, null]);
         });
@@ -630,7 +596,9 @@ describe('PrintableSheet', () => {
             });
 
             const names = getAccolades('180s');
-            const link = `http://localhost/division/${division.name}/player:${encodeURI(player1.name)}@TEAM/${season.name}`;
+            const link = relativeUri(
+                `/division/${division.name}/player:${encodeURI(player1.name)}@TEAM/${season.name}`,
+            );
             expect(names).toEqual(['PLAYER 1 x 3', 'PLAYER 2 x 1']);
             expect(getAccolades('180s', linkHref)).toEqual([link, null]);
         });
@@ -648,7 +616,9 @@ describe('PrintableSheet', () => {
             });
 
             const names = getAccolades('180s');
-            const link = `http://localhost/division/${division.name}/player:${encodeURI(player1.name)}@TEAM/${season.name}`;
+            const link = relativeUri(
+                `/division/${division.name}/player:${encodeURI(player1.name)}@TEAM/${season.name}`,
+            );
             expect(names).toEqual(['PLAYER 1 x 3', 'PLAYER 2 x 1']);
             expect(getAccolades('180s', linkHref)).toEqual([link, null]);
         });
@@ -663,7 +633,9 @@ describe('PrintableSheet', () => {
             });
 
             const names = getAccolades('hi-checks');
-            const link = `http://localhost/division/${division.name}/player:${encodeURI(player1.name)}@TEAM/${season.name}`;
+            const link = relativeUri(
+                `/division/${division.name}/player:${encodeURI(player1.name)}@TEAM/${season.name}`,
+            );
             expect(names).toEqual(['PLAYER 1 (100)', 'PLAYER 2 (120)']);
             expect(getAccolades('hi-checks', linkHref)).toEqual([link, null]);
         });
@@ -678,7 +650,9 @@ describe('PrintableSheet', () => {
             });
 
             const names = getAccolades('hi-checks');
-            const link = `http://localhost/division/${division.name}/player:${encodeURI(player1.name)}@TEAM/${season.name}`;
+            const link = relativeUri(
+                `/division/${division.name}/player:${encodeURI(player1.name)}@TEAM/${season.name}`,
+            );
             expect(names).toEqual(['PLAYER 1 (100)', 'PLAYER 2 (120)']);
             expect(getAccolades('hi-checks', linkHref)).toEqual([link, null]);
         });

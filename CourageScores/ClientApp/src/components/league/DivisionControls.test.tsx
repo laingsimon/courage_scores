@@ -6,6 +6,7 @@ import {
     ErrorState,
     IComponent,
     iocProps,
+    relativeUri,
     renderApp,
     TestContext,
     user,
@@ -551,7 +552,9 @@ describe('DivisionControls', () => {
                 reportedError.verifyNoError();
                 const option = getOption(group, 'Season 6');
                 expect(option.element<HTMLAnchorElement>().href).toEqual(
-                    `http://localhost/division/${encodeURI(division5.name)}/player:PLAYER_ID/${encodeURI(season6.name)}`,
+                    relativeUri(
+                        `/division/${encodeURI(division5.name)}/player:PLAYER_ID/${encodeURI(season6.name)}`,
+                    ),
                 );
             });
 
@@ -575,7 +578,9 @@ describe('DivisionControls', () => {
                 reportedError.verifyNoError();
                 const option = getOption(group, 'Season 6');
                 expect(option.element<HTMLAnchorElement>().href).toEqual(
-                    `http://localhost/fixtures/${encodeURI(season6.name)}/?division=Division+5`,
+                    relativeUri(
+                        `/fixtures/${encodeURI(season6.name)}/?division=Division+5`,
+                    ),
                 );
             });
 
@@ -600,7 +605,9 @@ describe('DivisionControls', () => {
                 reportedError.verifyNoError();
                 const option = getOption(group, 'Season 6');
                 expect(option.element<HTMLAnchorElement>().href).toEqual(
-                    `http://localhost/fixtures/${encodeURI(season6.name)}/?division=Division+5&notes=Knockout`,
+                    relativeUri(
+                        `/fixtures/${encodeURI(season6.name)}/?division=Division+5&notes=Knockout`,
+                    ),
                 );
             });
         });
