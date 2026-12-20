@@ -4,6 +4,7 @@
     brandingProps,
     cleanUp,
     iocProps,
+    relativeUri,
     renderApp,
     TestContext,
     user,
@@ -113,7 +114,7 @@ describe('Login', () => {
                 '📺 New service account session',
             );
             expect(serviceAccount.element<HTMLAnchorElement>().href).toEqual(
-                'http://localhost/new_session/?redirectUrl=%2F',
+                relativeUri('/new_session/?redirectUrl=%2F'),
             );
         });
 
@@ -143,7 +144,7 @@ describe('Login', () => {
                 '📺 New service account session',
             );
             expect(serviceAccount.element<HTMLAnchorElement>().href).toEqual(
-                'http://localhost/new_session/?redirectUrl=somewhere',
+                relativeUri('/new_session/?redirectUrl=somewhere'),
             );
         });
     });

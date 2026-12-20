@@ -7,6 +7,7 @@ import {
     IComponent,
     iocProps,
     noop,
+    relativeUri,
     renderApp,
     TestContext,
     user,
@@ -132,7 +133,9 @@ describe('TournamentFixture', () => {
             assertSideNameAndLink(
                 side,
                 sideName,
-                `http://localhost/division/${division.name}/team:${encodeURI(teamId)}/${season.name}`,
+                relativeUri(
+                    `/division/${division.name}/team:${encodeURI(teamId)}/${season.name}`,
+                ),
             );
             assertPlayersAndLinks(side, players);
         }
@@ -170,7 +173,9 @@ describe('TournamentFixture', () => {
                 const link = links[index];
                 expect(link.text()).toEqual(player.name);
                 expect(link.element<HTMLAnchorElement>().href).toEqual(
-                    `http://localhost/division/${division.name}/player:${encodeURI(player.name)}/${season.name}`,
+                    relativeUri(
+                        `/division/${division.name}/player:${encodeURI(player.name)}/${season.name}`,
+                    ),
                 );
             });
         }
@@ -286,7 +291,9 @@ describe('TournamentFixture', () => {
             const linkToTeam = cells[1].required('a');
             expect(linkToTeam.text()).toEqual('WINNER');
             expect(linkToTeam.element<HTMLAnchorElement>().href).toEqual(
-                `http://localhost/division/${division.name}/team:${encodeURI(team.name)}/${season.name}`,
+                relativeUri(
+                    `/division/${division.name}/team:${encodeURI(team.name)}/${season.name}`,
+                ),
             );
         });
 
@@ -431,7 +438,7 @@ describe('TournamentFixture', () => {
             expect(
                 superleaguePlayers.required('a').element<HTMLAnchorElement>()
                     .href,
-            ).toEqual(`http://localhost/tournament/${tournament.id}`);
+            ).toEqual(relativeUri(`/tournament/${tournament.id}`));
             const matches = superleaguePlayers.all('a > div');
             expect(matches.length).toEqual(2);
             expect(matches[0].all('div').map((d) => d.text())).toEqual([

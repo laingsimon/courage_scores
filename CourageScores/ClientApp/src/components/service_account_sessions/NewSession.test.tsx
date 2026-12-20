@@ -6,6 +6,7 @@ import {
     cleanUp,
     ErrorState,
     iocProps,
+    relativeUri,
     renderApp,
     TestContext,
     user,
@@ -263,7 +264,7 @@ describe('NewSession', () => {
             expect(context.required('h3').text()).toEqual('Session approved');
             expect(
                 context.required('a.btn').element<HTMLAnchorElement>().href,
-            ).toEqual('http://localhost/');
+            ).toEqual(relativeUri('/'));
         });
 
         it('does not redirect after activation if redirect url is /', async () => {
@@ -288,7 +289,7 @@ describe('NewSession', () => {
             expect(context.required('h3').text()).toEqual('Session approved');
             expect(
                 context.required('a.btn').element<HTMLAnchorElement>().href,
-            ).toEqual('http://localhost/');
+            ).toEqual(relativeUri('/'));
         });
 
         it('redirects after activation when redirect url present', async () => {

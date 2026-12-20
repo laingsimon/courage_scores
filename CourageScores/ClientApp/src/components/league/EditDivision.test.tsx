@@ -5,6 +5,7 @@ import {
     cleanUp,
     ErrorState,
     iocProps,
+    relativeUri,
     renderApp,
     TestContext,
 } from '../../helpers/tests.tsx';
@@ -261,6 +262,6 @@ describe('EditDivision', () => {
 
         await context.button('Delete division').click();
 
-        expect(mockedUsedNavigate).toHaveBeenCalledWith('https://localhost');
+        expect(mockedUsedNavigate).toHaveBeenCalledWith(relativeUri('', true));
     });
 });
