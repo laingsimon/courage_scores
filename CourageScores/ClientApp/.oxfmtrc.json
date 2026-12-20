@@ -13,7 +13,7 @@
         "vite-env.d.ts",
         "vite.config.ts",
         "index.html",
-        "setup.jest.js",
+        "setup.vitest.js",
         "package.json",
         "package-lock.json",
         "public/*",

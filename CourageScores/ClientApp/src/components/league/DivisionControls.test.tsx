@@ -28,10 +28,12 @@ import { IDivisionApi } from '../../interfaces/apis/IDivisionApi.ts';
 import { ISeasonApi } from '../../interfaces/apis/ISeasonApi.ts';
 import { AccessOption } from '../../interfaces/models/dtos/Identity/AccessOption.ts';
 
-const mockedUsedNavigate = jest.fn();
+const { mockedUsedNavigate } = vi.hoisted(() => ({
+    mockedUsedNavigate: vi.fn(),
+}));
 
-jest.mock('react-router', () => ({
-    ...jest.requireActual('react-router'),
+vi.mock('react-router', async (importOriginal) => ({
+    ...(await importOriginal<typeof import('react-router')>()),
     useNavigate: () => mockedUsedNavigate,
 }));
 
@@ -76,7 +78,7 @@ describe('DivisionControls', () => {
     });
 
     beforeEach(() => {
-        jest.resetAllMocks();
+        vi.resetAllMocks();
         reportedError = new ErrorState();
         changedDivisionOrSeason = undefined;
         reloadDivisionsCalled = false;

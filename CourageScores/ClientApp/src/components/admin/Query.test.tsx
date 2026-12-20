@@ -21,11 +21,13 @@ import { IClientActionResultDto } from '../common/IClientActionResultDto.ts';
 import { QueryResponseDto } from '../../interfaces/models/dtos/Query/QueryResponseDto.ts';
 import { renderDate } from '../../helpers/rendering.ts';
 
-const mockedUsedNavigate = jest.fn();
-const mockedClipboardWrite = jest.fn();
+const { mockedUsedNavigate } = vi.hoisted(() => ({
+    mockedUsedNavigate: vi.fn(),
+}));
+const mockedClipboardWrite = vi.fn();
 
-jest.mock('react-router', () => ({
-    ...jest.requireActual('react-router'),
+vi.mock('react-router', async (importOriginal) => ({
+    ...(await importOriginal<typeof import('react-router')>()),
     useNavigate: () => mockedUsedNavigate,
 }));
 
@@ -58,7 +60,7 @@ describe('Query', () => {
     });
 
     beforeEach(() => {
-        jest.resetAllMocks();
+        vi.resetAllMocks();
         requestedData = null;
         apiResponse = null;
         apiException = null;

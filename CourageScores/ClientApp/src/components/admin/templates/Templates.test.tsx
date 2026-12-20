@@ -20,10 +20,12 @@ import { SeasonHealthCheckResultDto } from '../../../interfaces/models/dtos/Heal
 import { EditTemplateDto } from '../../../interfaces/models/dtos/Season/Creation/EditTemplateDto.ts';
 import { ISeasonTemplateApi } from '../../../interfaces/apis/ISeasonTemplateApi.ts';
 
-const mockedUsedNavigate = jest.fn();
+const { mockedUsedNavigate } = vi.hoisted(() => ({
+    mockedUsedNavigate: vi.fn(),
+}));
 
-jest.mock('react-router', () => ({
-    ...jest.requireActual('react-router'),
+vi.mock('react-router', async (importOriginal) => ({
+    ...(await importOriginal<typeof import('react-router')>()),
     useNavigate: () => mockedUsedNavigate,
 }));
 
