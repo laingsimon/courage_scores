@@ -185,7 +185,7 @@ describe('EditNote', () => {
             );
             expect(previewGroup.text()).toContain('Preview');
             expect(previewGroup.required('div > div.alert > p').html()).toEqual(
-                '**Some** note',
+                '<strong>Some</strong> note',
             );
         });
 
