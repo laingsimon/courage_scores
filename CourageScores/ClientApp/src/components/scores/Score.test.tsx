@@ -755,13 +755,25 @@ describe('Score', () => {
             expect(dialog()).toBeFalsy();
         });
 
-        it('can save scores', async () => {
+        it('can save player and match option changes', async () => {
+            const [homeTeam] = getTeams(appData.teamsWithSeasons);
+            const anotherHomePlayer = playerBuilder('Another player').build();
+            homeTeam.seasons[0].players!.push(anotherHomePlayer);
+
             await renderComponent(fixture.id, appData);
 
+            await selectPlayer('Another player', 1, 'home');
+            const players = matchRow(1).required('td:nth-child(5)');
+            await players.button('🛠').click();
+            await dialog()!.input('numberOfLegs').change('30');
+            await dialog()!.button('Close').click();
             await context.button('Save').click();
 
             const updatedFixture = updatedFixtures[fixture.id];
             expect(updatedFixture.lastUpdated).toEqual(fixture.updated);
+            const homePlayers = updatedFixture.matches![0].homePlayers;
+            expect(homePlayers).toEqual([anotherHomePlayer]);
+            expect(updatedFixture.matchOptions![0].numberOfLegs).toEqual(30);
         });
 
         it('renders error if save fails', async () => {
@@ -773,36 +785,6 @@ describe('Score', () => {
             await context.button('Save').click();
 
             expect(context.text()).toContain('Could not save score');
-        });
-
-        it('can change player', async () => {
-            const [homeTeam] = getTeams(appData.teamsWithSeasons);
-            const anotherHomePlayer = playerBuilder('Another player').build();
-            homeTeam.seasons[0].players!.push(anotherHomePlayer);
-            const fixture = getPlayedFixtureData(appData);
-            await renderComponent(fixture.id, appData);
-
-            await selectPlayer('Another player', 1, 'home');
-            await context.button('Save').click();
-
-            const updatedFixture = updatedFixtures[fixture.id];
-            expect(updatedFixture.lastUpdated).toEqual(fixture.updated);
-            const homePlayers = updatedFixture.matches![0].homePlayers;
-            expect(homePlayers).toEqual([anotherHomePlayer]);
-        });
-
-        it('can change match options', async () => {
-            await renderComponent(fixture.id, appData);
-            const players = matchRow(1).required('td:nth-child(5)');
-
-            await players.button('🛠').click();
-            await dialog()!.input('numberOfLegs').change('30');
-            await dialog()!.button('Close').click();
-            await context.button('Save').click();
-
-            const updatedFixture = updatedFixtures[fixture.id];
-            expect(updatedFixture.lastUpdated).toEqual(fixture.updated);
-            expect(updatedFixture.matchOptions![0].numberOfLegs).toEqual(30);
         });
 
         it('can unpublish unselected submission', async () => {
@@ -918,7 +900,7 @@ describe('Score', () => {
             expect(context.text()).not.toContain('Photos');
         });
 
-        it('can open photo manager to view photos', async () => {
+        it('can open and close photo manager', async () => {
             const appData = getDefaultAppData(canUploadPhotos);
             const fixtureData = getPlayedFixtureData(appData);
             fixtureData.resultsPublished = false;
@@ -928,15 +910,6 @@ describe('Score', () => {
 
             const upload = dialog()!.optional('div[datatype="upload-control"]');
             expect(upload).toBeTruthy();
-        });
-
-        it('can close photo manager', async () => {
-            const appData = getDefaultAppData(canUploadPhotos);
-            const fixtureData = getPlayedFixtureData(appData);
-            fixtureData.resultsPublished = false;
-            await renderComponent(fixtureData.id, appData);
-            await context.button('📷 Photos').click();
-
             await dialog()!.button('Close').click();
 
             expect(dialog()).toBeFalsy();
