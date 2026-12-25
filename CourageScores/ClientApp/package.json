@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "@vitejs/plugin-react": "^6.3.1",
+    "@vitejs/plugin-react": "^6.4.0",
     "bootstrap": "^5.3.9",
     "qrcode.react": "^4.2.0",
     "react-cookie": "^8.1.2",
