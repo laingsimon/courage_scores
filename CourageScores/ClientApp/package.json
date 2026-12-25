@@ -4,15 +4,14 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "@types/websocket": "^1.0.10",
-    "@vitejs/plugin-react": "^6.3.1",
+    "@vitejs/plugin-react": "^6.4.0",
     "bootstrap": "^5.3.9",
     "qrcode.react": "^4.2.0",
     "react-cookie": "^8.1.2",
     "react-markdown": "^10.1.0",
-    "react-router-bootstrap": "^0.26.3",
+    "react-router": "^8.5.5",
     "remark-gfm": "^4.0.1",
-    "vite": "^8.4.4"
+    "vite": "^8.4.5"
   },
   "devDependencies": {
     "@testing-library/react": "^16.3.3",
@@ -22,8 +21,8 @@
     "@vitejs/plugin-basic-ssl": "^2.3.0",
     "@vitest/coverage-v8": "^5.1.2",
     "jsdom": "^31.3.0",
-    "oxfmt": "^0.83.0",
-    "oxlint": "^1.98.0",
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.99.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "typescript": "^7.1.2",
