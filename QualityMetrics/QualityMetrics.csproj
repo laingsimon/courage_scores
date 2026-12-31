@@ -5,5 +5,9 @@
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
         <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+        <IsPublishable>false</IsPublishable>
     </PropertyGroup>
+    <ItemGroup>
+        <InternalsVisibleTo Include="QualityMetrics.Tests" />
+    </ItemGroup>
 </Project>
